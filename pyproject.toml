@@ -1,0 +1,13 @@
+[project]
+name = "erd-tv-stream"
+version = "0.1.0"
+description = "Software playout and DIGI-compliant MPEG-2 TS IP streamer for ERD TV"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+# Későbbi 2. blokkhoz (ütemező / webes UI) és meglévő programme/ szkriptekhez
+programme = [
+    "pandas>=2.0",
+]
