@@ -5,7 +5,7 @@ Nyiss egy terminált a Linux Mint PC-n (internetkapcsolattal):
 
 ```bash
 sudo apt update
-sudo apt install -y ffmpeg tcpdump git python3 openssh-server
+sudo apt install -y ffmpeg tcpdump git python3 python3-venv openssh-server
 ```
 
 *(Az `openssh-server` lehetővé teszi, hogy a laptopodról SSH-n keresztül elérd a PC-t.)*
@@ -23,11 +23,18 @@ sudo apt install -y ./tsduck_*.deb
 tsp --version
 ```
 
-## 3. Projekt letöltése GitHubról
+## 3. Projekt letöltése és Python virtuális környezet (`.venv`)
 ```bash
-git clone <PRIVAT_GITHUB_REPO_URL>
+git clone https://github.com/zsoca000/erd-tv-stream.git
 cd erd-tv-stream
+
+# Virtuális környezet létrehozása és aktiválása
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -e .
 ```
+*(Megjegyzés: Az 1. blokk szkriptjei csak Python standard library-t használnak, de a `.venv` biztosítja, hogy a későbbi csomagok izoláltan, verziókövetve legyenek telepítve.)*
 
 ## 4. Helyi teszt (otthoni hálózaton, VLC + tcpdump)
 
