@@ -50,9 +50,21 @@ A működő hardveres enkóder Wireshark-mentésének elemzése alapján ezek a 
 
 ---
 
+## Aktuális környezet (Linux Mint célgép)
+- **Host / SSH alias:** `erd-tv-mint` (`zsolt-desktop`, `zsoltika0192@100.127.215.123` Tailscale-en)
+- **OS:** Linux Mint 22.3 (`UBUNTU_CODENAME=noble`, Ubuntu 24.04 alap)
+- **CPU:** Intel Core i7-4770 (3.4 GHz)
+- **Hálózati interfészek:** `enp2s0` (LAN), `tailscale0` (VPN)
+- **Projekt mappa a gépen:** `~/erd-tv-stream` (SSH remote: `git@github.com:zsoca000/erd-tv-stream.git`)
+- **Már telepítve:** `ffmpeg`, `tcpdump`, `git`, `python3`, `openssh-server`
+- **Még hiányzik:** `tsduck` (`tsp`), `python3-venv` (`.venv` létrehozása)
+
+---
+
 ## Következő lépések (Checklist)
-- [ ] Linux Mint PC-re internet-hozzáférés biztosítása és `ffmpeg`, `tsduck`, `git`, `python3`, `tcpdump` telepítése.
-- [ ] Kód átvitele a Linux Mint PC-re (privát Git repó vagy direkt másolás).
-- [ ] `FFmpeg + TSDuck` teszt-streamelő szkript és `pcap` ellenőrző szkript elkészítése a `stream/` mappába.
+- [x] Linux Mint PC-re internet-hozzáférés, Tailscale, `openssh-server`, `ffmpeg`, `tcpdump`, `git`, `python3` telepítve.
+- [x] Kód átvitele GitHubon keresztül (`https://github.com/zsoca000/erd-tv-stream.git`) + `~/erd-tv-stream` klónozva.
+- [x] `FFmpeg + TSDuck` teszt-streamelő szkript (`stream/streamer.py`) és `pcap` ellenőrző szkript (`stream/analyze_pcap.py`) elkészítve.
+- [ ] GitHub SSH kulcs felvétele (pushhoz a Linux gépről) és `tsduck` + `python3-venv` telepítése.
 - [ ] Helyi VLC (unicast) + `tcpdump` pacing teszt elvégzése az i7-4770-es gépen.
-- [ ] Éles teszt a DIGI HG8121H GE portján.
+- [ ] Éles teszt a DIGI HG8121H GE portján (2. dedikált NIC beszerzése/bekötése után).
