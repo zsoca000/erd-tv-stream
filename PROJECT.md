@@ -1,0 +1,58 @@
+# ERD TV – Szoftveres Playout és IP Streamer Projekt
+
+## Cél
+A jelenlegi, hangos külső hardveres enkóder (és hosszú távon a régi Windows PC + DeckLink Mini Monitor SDI kártya) teljes kiváltása egy csendes, szoftveres megoldással, amely közvetlenül a DIGI (RCS & RDS) által elvárt IP multicast MPEG-2 TS jelet állítja elő.
+
+A projektet két egymásra épülő blokkra bontottuk:
+- **1. Blokk (Aktív):** Hardver, hálózati bekötés és egyetlen tetszőleges videófájl megbízható, DIGI-kompatibilis streamelése (burst-mentes CBR).
+- **2. Blokk (Későbbi):** Műsorlista-kezelő, naptár/idősáv alapú ütemező (fix műsorok + üres részek automatikus kitöltése), opcionális logó overlay, interaktív webes (HTML) kezelőfelület.
+
+---
+
+## 1. Blokk: Technikai paraméterek és megállapítások
+
+### Referencia-stream ([encoder-packets.pcapng](stream/encoder-packets.pcapng))
+A működő hardveres enkóder Wireshark-mentésének elemzése alapján ezek a **ténylegesen elfogadott** paraméterek (eltérésekkel a [szerződéses PDF-hez](stream/RCS%20-%20IP%20Contribution%20Specification%20v1.4-1.pdf) képest):
+
+| Paraméter | Szerződéses PDF (v1.4) | Valós működő encoder (`pcapng`) |
+| :--- | :--- | :--- |
+| **Multicast cél** | `239.xy.0.1/24` (Kovászna ID: `67`) | **`239.67.0.10:4000`** |
+| **Forrás IP / port** | – | **`192.168.0.75:4000`** |
+| **UDP payload méret** | `7 × 188 B = 1316 byte` | **`1316 byte`** (100%-ban) |
+| **Teljes TS bitráta** | `3 Mbps CBR` | **`4.000 Mbps CBR`** (`0x1fff` null-csomagokkal) |
+| **Csomagütemezés (`dt`)** | Egyenletes CBR | **~2.63 ms** (`p50=2.629 ms`, `p95=3.520 ms`) |
+| **IP fejléc** | `TTL=64`, `TOS=0`, nincs VLAN tag | `TTL=64`, `TOS=0`, nincs VLAN tag |
+| **Videó** | MPEG-2, `2.5 Mbps` | MPEG-2 Main, **`720×576`**, `16:9`, `25 fps`, `tt` |
+| **Audió** | MPEG-1 Layer 2 (MP2) | **MP2, `192 kbps`, `48 kHz`, stereo** |
+| **PID-ek** | Video = PCR PID | PMT: `0x20`, Video/PCR: **`0x100`**, Audio: **`0x102`** |
+| **PSI/SI táblák** | `Nume_canal` / `DIGI` | `service_name=ERD TV`, `service_provider=ERD TV` |
+
+### Miért bukott el a korábbi Windows + FFmpeg próba ([stream.py](stream/stream.py), [stream_v2.py](stream/stream_v2.py))?
+1. **Csomag-burstök (batch-elés):** Az FFmpeg alapértelmezett `udp://` kimenete nem egyenletes ~2.63 ms-onként küldi a 1316 byte-os csomagokat, hanem lökésszerűen. A broadcast központ kis puffere ezt nem tolerálja.
+2. **Eltérő paraméterek:** `3000k` volt `4000k` helyett, illetve `Nume_canal`/`DIGI` metaadatok voltak az `ERD TV` helyett.
+
+### Választott megoldás az 1. blokkra
+- **Hardver (teszt és akár végleges):** Meglévő régi PC **Intel Core i7-4770 (3.4 GHz)** processzorral, **Linux Mint** operációs rendszerrel. *(A Raspberry Pi 4-ben nincs hardveres MPEG-2 enkóder, szoftveresen pedig szűkösebb lenne a tartaléka; kompakt végleges gépnek később egy Intel N100 mini PC ajánlott.)*
+- **Szoftveres pipeline:** `FFmpeg` (MPEG-2 + MP2 kódolás és TS muxolás) $\rightarrow$ pipe (`|`) $\rightarrow$ **TSDuck (`tsp -P regulate`)**, amely mikroszekundumos pontossággal adagolja az `1316 byte`-os UDP csomagokat (`-O ip`).
+- **Hálózati bekötés az ONT miatt:** A DIGI vonala egy **Huawei EchoLife HG8121H** optikai terminál **GE** portjára csatlakozik (Layer 2 bridge). A Linux PC-be **2 hálózati interfész** javasolt:
+  1. *Admin / LAN interfész (Wi-Fi vagy 2. Ethernet):* internet, SSH, fájlátvitel.
+  2. *Dedikált Gigabit Ethernet port:* **közvetlenül** az HG8121H GE portjába, statikus `192.168.0.75/24` IP-vel, **gateway nélkül**, kikapcsolt IPv6 / DHCP / Avahi (mDNS) forgalommal, hogy ne zavarja a szolgáltatói portot.
+
+---
+
+## Tesztelési terv (1. Blokk)
+
+1. **Helyi teszt (otthoni hálózaton, DIGI nélkül):**
+   - *VLC kép/hang próba:* A Wi-Fi routerek jellemzően szűrik vagy torzítják a multicastot, ezért a laptopon lévő VLC-hez ideiglenesen **unicast UDP-re** (`<laptop-IP>:4000`) streamelünk (`vlc` oldalon: `udp://@:4000`).
+   - *Pacing és PID ellenőrzés:* Közvetlenül a Linux Mint PC kimenő interfészén `tcpdump`-pal rögzítünk ~10 másodpercet, és összevetjük az `encoder-packets.pcapng` statisztikáival (~2.63 ms `dt`, `1316 B`, `4.0 Mbps`, azonos PID-ek).
+2. **Éles próba (DIGI ONT-n):**
+   - Alacsony nézettségű időszakban az HG8121H GE portjának UTP kábelét átdúgjuk az enkóderből a PC dedikált NIC-jébe, és a TV-n ellenőrizzük az adást.
+
+---
+
+## Következő lépések (Checklist)
+- [ ] Linux Mint PC-re internet-hozzáférés biztosítása és `ffmpeg`, `tsduck`, `git`, `python3`, `tcpdump` telepítése.
+- [ ] Kód átvitele a Linux Mint PC-re (privát Git repó vagy direkt másolás).
+- [ ] `FFmpeg + TSDuck` teszt-streamelő szkript és `pcap` ellenőrző szkript elkészítése a `stream/` mappába.
+- [ ] Helyi VLC (unicast) + `tcpdump` pacing teszt elvégzése az i7-4770-es gépen.
+- [ ] Éles teszt a DIGI HG8121H GE portján.
