@@ -1,0 +1,67 @@
+<?xml version="1.0" ?>
+<xmeml>
+    <![CDATA[BMD:22 serialization::archive 18 0 7 101 1920 1080 0 0 14 2 48000 101 1000 25000 22 C:\Users\Gep\Documents 22 C:\Users\Gep\Documents 0 8 1 0 0 2 0 0 0 0  0  0 0 0 0 1 0 0 0 5 0 0 0]]>
+    <clip id="clip_0">
+        <name>KEPVISELOFORUM20251223_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>29627</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="KEPVISELOFORUM20251223_ismetles">
+            <name>KEPVISELOFORUM20251223_ismetles</name>
+            <pathurl>file%3A//D%3A/497%20musor/KEPVISELOFORUM20251223_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_1">
+        <name>KOPECKARACSONY2025ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>50978</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="KOPECKARACSONY2025ismetles">
+            <name>KOPECKARACSONY2025ismetles</name>
+            <pathurl>file%3A//D%3A/497%20musor/KOPECKARACSONY2025ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_2">
+        <name>ViragAndrasIsmetles</name>
+        <isGood>FALSE</isGood>
+        <duration>40117</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="ViragAndrasIsmetles">
+            <name>ViragAndrasIsmetles</name>
+            <pathurl>file%3A//D%3A/497%20musor/ViragAndrasIsmetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+</xmeml>

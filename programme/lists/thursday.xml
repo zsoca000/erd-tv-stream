@@ -1,0 +1,1726 @@
+<?xml version="1.0" ?>
+<xmeml>
+    <![CDATA[BMD:22 serialization::archive 18 0 7 101 1920 1080 0 0 14 2 48000 101 1000 25000 22 C:\Users\Gep\Documents 22 C:\Users\Gep\Documents 0 8 1 0 0 2 0 0 0 0  0  0 0 0 0 1 0 0 0 5 0 0 0]]>
+    <clip id="clip_0">
+        <name>01_LABORFALVIAK_EVIDEK_HAZAM_MASODIK_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>39571</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="01_LABORFALVIAK_EVIDEK_HAZAM_MASODIK_ismetles">
+            <name>01_LABORFALVIAK_EVIDEK_HAZAM_MASODIK_ismetles</name>
+            <pathurl>file%3A//D%3A/505%20musor/01_LABORFALVIAK_EVIDEK_HAZAM_MASODIK_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_1">
+        <name>02_BUGLYA_SANDOR_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>110753</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="02_BUGLYA_SANDOR_ismetles">
+            <name>02_BUGLYA_SANDOR_ismetles</name>
+            <pathurl>file%3A//D%3A/505%20musor/02_BUGLYA_SANDOR_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_2">
+        <name>03_Kelemen_Csaba_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>86169</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="03_Kelemen_Csaba_ismetles">
+            <name>03_Kelemen_Csaba_ismetles</name>
+            <pathurl>file%3A//D%3A/505%20musor/03_Kelemen_Csaba_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_3">
+        <name>04_A_KERTESZ_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>36552</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="04_A_KERTESZ_ismetles">
+            <name>04_A_KERTESZ_ismetles</name>
+            <pathurl>file%3A//D%3A/505%20musor/04_A_KERTESZ_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_4">
+        <name>VARGYASKARACSONYismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>15800</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="VARGYASKARACSONYismetles">
+            <name>VARGYASKARACSONYismetles</name>
+            <pathurl>file%3A//D%3A/498%20musor/VARGYASKARACSONYismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_5">
+        <name>BRASSAI20260119ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>82766</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="BRASSAI20260119ismetles">
+            <name>BRASSAI20260119ismetles</name>
+            <pathurl>file%3A//D%3A/brassai/BRASSAI20260119ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_6">
+        <name>ENCYSTYLE_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>84725</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="ENCYSTYLE_ismetles">
+            <name>ENCYSTYLE_ismetles</name>
+            <pathurl>file%3A//D%3A/502%20musor/ENCYSTYLE_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_7">
+        <name>ADVENT3ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>30058</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="ADVENT3ismetles">
+            <name>ADVENT3ismetles</name>
+            <pathurl>file%3A//D%3A/497%20musor/ADVENT3ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_8">
+        <name>02_Health_Poltl_Akos.mp4</name>
+        <isGood>FALSE</isGood>
+        <duration>52145</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="02_Health_Poltl_Akos.mp4">
+            <name>02_Health_Poltl_Akos.mp4</name>
+            <pathurl>file%3A//D%3A/PERTUHEALTH/02_Health_Poltl_Akos.mp4.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_9">
+        <name>M15VARGYAS2026ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>28951</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="M15VARGYAS2026ismetles">
+            <name>M15VARGYAS2026ismetles</name>
+            <pathurl>file%3A//D%3A/503%20musor/M15VARGYAS2026ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_10">
+        <name>KEPVISELOFORUM20260302_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>20737</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="KEPVISELOFORUM20260302_ismetles">
+            <name>KEPVISELOFORUM20260302_ismetles</name>
+            <pathurl>file%3A//D%3A/502%20musor/KEPVISELOFORUM20260302_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_11">
+        <name>PASZTORTUZKARACSONYIsmetlesjoo</name>
+        <isGood>FALSE</isGood>
+        <duration>54528</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="PASZTORTUZKARACSONYIsmetlesjoo">
+            <name>PASZTORTUZKARACSONYIsmetlesjoo</name>
+            <pathurl>file%3A//D%3A/498%20musor/PASZTORTUZKARACSONYIsmetlesjoo.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_12">
+        <name>05_PERTU Health Szonyi Ferenccel musor_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>52321</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="05_PERTU Health Szonyi Ferenccel musor_ismetles">
+            <name>05_PERTU Health Szonyi Ferenccel musor_ismetles</name>
+            <pathurl>file%3A//D%3A/PERTUHEALTH/05_PERTU%20Health%20Szonyi%20Ferenccel%20musor_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_13">
+        <name>08_PERTU Health Biro Andrassal</name>
+        <isGood>FALSE</isGood>
+        <duration>54862</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="08_PERTU Health Biro Andrassal">
+            <name>08_PERTU Health Biro Andrassal</name>
+            <pathurl>file%3A//D%3A/PERTUHEALTH/08_PERTU%20Health%20Biro%20Andrassal.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_14">
+        <name>NYELVEKKARACSONYAismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>30833</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="NYELVEKKARACSONYAismetles">
+            <name>NYELVEKKARACSONYAismetles</name>
+            <pathurl>file%3A//D%3A/497%20musor/NYELVEKKARACSONYAismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_15">
+        <name>01_LABORFALVIAK_EVIDEK_HAZAM_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>39027</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="01_LABORFALVIAK_EVIDEK_HAZAM_ismetles">
+            <name>01_LABORFALVIAK_EVIDEK_HAZAM_ismetles</name>
+            <pathurl>file%3A//D%3A/504%20musor/01_LABORFALVIAK_EVIDEK_HAZAM_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_16">
+        <name>133_Pertu_Boloni_LaszloIsmetles</name>
+        <isGood>FALSE</isGood>
+        <duration>138706</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="133_Pertu_Boloni_LaszloIsmetles">
+            <name>133_Pertu_Boloni_LaszloIsmetles</name>
+            <pathurl>file%3A//D%3A/pertu/133_Pertu_Boloni_LaszloIsmetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_17">
+        <name>PINPONGBACON2025ismetlesjoo</name>
+        <isGood>FALSE</isGood>
+        <duration>36838</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="PINPONGBACON2025ismetlesjoo">
+            <name>PINPONGBACON2025ismetlesjoo</name>
+            <pathurl>file%3A//D%3A/501%20musor/PINPONGBACON2025ismetlesjoo.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_18">
+        <name>TANACSULES2026januar28</name>
+        <isGood>FALSE</isGood>
+        <duration>53337</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="TANACSULES2026januar28">
+            <name>TANACSULES2026januar28</name>
+            <pathurl>file%3A//D%3A/500%20musor/TANACSULES2026januar28.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_19">
+        <name>BRASSAI20260216ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>83050</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="BRASSAI20260216ismetles">
+            <name>BRASSAI20260216ismetles</name>
+            <pathurl>file%3A//D%3A/brassai/BRASSAI20260216ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_20">
+        <name>143_Pertu_Urak_Istvan_Ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>127064</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="143_Pertu_Urak_Istvan_Ismetles">
+            <name>143_Pertu_Urak_Istvan_Ismetles</name>
+            <pathurl>file%3A//D%3A/pertu/143_Pertu_Urak_Istvan_Ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_21">
+        <name>137_Pertu_Bodi_Bence_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>120917</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="137_Pertu_Bodi_Bence_ismetles">
+            <name>137_Pertu_Bodi_Bence_ismetles</name>
+            <pathurl>file%3A//D%3A/pertu/137_Pertu_Bodi_Bence_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_22">
+        <name>04_Lippai_Marianna_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>88684</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="04_Lippai_Marianna_ismetles">
+            <name>04_Lippai_Marianna_ismetles</name>
+            <pathurl>file%3A//D%3A/504%20musor/04_Lippai_Marianna_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_23">
+        <name>BRASSAI20260105</name>
+        <isGood>FALSE</isGood>
+        <duration>83334</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="BRASSAI20260105">
+            <name>BRASSAI20260105</name>
+            <pathurl>file%3A//D%3A/brassai/BRASSAI20260105.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_24">
+        <name>141_Pertu_Fazakas_Szabolcs_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>129280</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="141_Pertu_Fazakas_Szabolcs_ismetles">
+            <name>141_Pertu_Fazakas_Szabolcs_ismetles</name>
+            <pathurl>file%3A//D%3A/pertu/141_Pertu_Fazakas_Szabolcs_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_25">
+        <name>138_Pertu_Kovacs_Akos_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>134935</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="138_Pertu_Kovacs_Akos_ismetles">
+            <name>138_Pertu_Kovacs_Akos_ismetles</name>
+            <pathurl>file%3A//D%3A/pertu/138_Pertu_Kovacs_Akos_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_26">
+        <name>136_Pertu_Vitus_EszterIsmetles</name>
+        <isGood>FALSE</isGood>
+        <duration>116561</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="136_Pertu_Vitus_EszterIsmetles">
+            <name>136_Pertu_Vitus_EszterIsmetles</name>
+            <pathurl>file%3A//D%3A/pertu/136_Pertu_Vitus_EszterIsmetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_27">
+        <name>BRASSAI20260316_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>81161</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="BRASSAI20260316_ismetles">
+            <name>BRASSAI20260316_ismetles</name>
+            <pathurl>file%3A//D%3A/brassai/BRASSAI20260316_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_28">
+        <name>KomporalyAttilaIsmetles</name>
+        <isGood>FALSE</isGood>
+        <duration>44369</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="KomporalyAttilaIsmetles">
+            <name>KomporalyAttilaIsmetles</name>
+            <pathurl>file%3A//D%3A/501%20musor/KomporalyAttilaIsmetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_29">
+        <name>KOMMUNIZMUSALDOZATOKismetlesjoo</name>
+        <isGood>FALSE</isGood>
+        <duration>55112</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="KOMMUNIZMUSALDOZATOKismetlesjoo">
+            <name>KOMMUNIZMUSALDOZATOKismetlesjoo</name>
+            <pathurl>file%3A//D%3A/499%20musor/KOMMUNIZMUSALDOZATOKismetlesjoo.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_30">
+        <name>BRASSAI20251229ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>79545</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="BRASSAI20251229ismetles">
+            <name>BRASSAI20251229ismetles</name>
+            <pathurl>file%3A//D%3A/brassai/BRASSAI20251229ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_31">
+        <name>03_PERTU Health Retyi Zsigmond_Ismetles.mp4</name>
+        <isGood>FALSE</isGood>
+        <duration>37390</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="03_PERTU Health Retyi Zsigmond_Ismetles.mp4">
+            <name>03_PERTU Health Retyi Zsigmond_Ismetles.mp4</name>
+            <pathurl>file%3A//D%3A/PERTUHEALTH/03_PERTU%20Health%20Retyi%20Zsigmond_Ismetles.mp4.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_32">
+        <name>02_TOKOS_CSABIKAismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>43146</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="02_TOKOS_CSABIKAismetles">
+            <name>02_TOKOS_CSABIKAismetles</name>
+            <pathurl>file%3A//D%3A/504%20musor/02_TOKOS_CSABIKAismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_33">
+        <name>MAKOVECZ2025_ismetlesJOO</name>
+        <isGood>FALSE</isGood>
+        <duration>69896</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="MAKOVECZ2025_ismetlesJOO">
+            <name>MAKOVECZ2025_ismetlesJOO</name>
+            <pathurl>file%3A//D%3A/501%20musor/MAKOVECZ2025_ismetlesJOO.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_34">
+        <name>BRASSAI20260406ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>81008</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="BRASSAI20260406ismetles">
+            <name>BRASSAI20260406ismetles</name>
+            <pathurl>file%3A//D%3A/brassai/BRASSAI20260406ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_35">
+        <name>KOPECKARACSONY2025ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>50978</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="KOPECKARACSONY2025ismetles">
+            <name>KOPECKARACSONY2025ismetles</name>
+            <pathurl>file%3A//D%3A/497%20musor/KOPECKARACSONY2025ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_36">
+        <name>147_Pertu_Adam_Julcsi_Melles_Endre_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>129008</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="147_Pertu_Adam_Julcsi_Melles_Endre_ismetles">
+            <name>147_Pertu_Adam_Julcsi_Melles_Endre_ismetles</name>
+            <pathurl>file%3A//D%3A/pertu/147_Pertu_Adam_Julcsi_Melles_Endre_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_37">
+        <name>2026.01.26 Siguranta Scolara EDIT_COLOR_30s_MAI_3</name>
+        <isGood>FALSE</isGood>
+        <duration>750</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="2026.01.26 Siguranta Scolara EDIT_COLOR_30s_MAI_3">
+            <name>2026.01.26 Siguranta Scolara EDIT_COLOR_30s_MAI_3</name>
+            <pathurl>file%3A//D%3A/500%20musor/2026.01.26%20Siguranta%20Scolara%20EDIT_COLOR_30s_MAI_3.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_38">
+        <name>ERDOVIDEKNEPVISELETBENismetlesjoo</name>
+        <isGood>FALSE</isGood>
+        <duration>157436</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="ERDOVIDEKNEPVISELETBENismetlesjoo">
+            <name>ERDOVIDEKNEPVISELETBENismetlesjoo</name>
+            <pathurl>file%3A//D%3A/499%20musor/ERDOVIDEKNEPVISELETBENismetlesjoo.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_39">
+        <name>139_Pertu_Czirjek_Katalin_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>122506</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="139_Pertu_Czirjek_Katalin_ismetles">
+            <name>139_Pertu_Czirjek_Katalin_ismetles</name>
+            <pathurl>file%3A//D%3A/pertu/139_Pertu_Czirjek_Katalin_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_40">
+        <name>01_Pertuhealth_Magyarosi_Orsolya</name>
+        <isGood>FALSE</isGood>
+        <duration>54254</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="01_Pertuhealth_Magyarosi_Orsolya">
+            <name>01_Pertuhealth_Magyarosi_Orsolya</name>
+            <pathurl>file%3A//D%3A/PERTUHEALTH/01_Pertuhealth_Magyarosi_Orsolya.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_41">
+        <name>KEPVISELOFORUM20251223_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>29627</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="KEPVISELOFORUM20251223_ismetles">
+            <name>KEPVISELOFORUM20251223_ismetles</name>
+            <pathurl>file%3A//D%3A/497%20musor/KEPVISELOFORUM20251223_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_42">
+        <name>M15_VECZER_2026_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>56483</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="M15_VECZER_2026_ismetles">
+            <name>M15_VECZER_2026_ismetles</name>
+            <pathurl>file%3A//D%3A/503%20musor/M15_VECZER_2026_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_43">
+        <name>132_Pertu_Raduly-Baka_ZsuzsannaIsmetles</name>
+        <isGood>FALSE</isGood>
+        <duration>140081</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="132_Pertu_Raduly-Baka_ZsuzsannaIsmetles">
+            <name>132_Pertu_Raduly-Baka_ZsuzsannaIsmetles</name>
+            <pathurl>file%3A//D%3A/pertu/132_Pertu_Raduly-Baka_ZsuzsannaIsmetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_44">
+        <name>145_Pertu_Marosan_Csaba_Ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>128820</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="145_Pertu_Marosan_Csaba_Ismetles">
+            <name>145_Pertu_Marosan_Csaba_Ismetles</name>
+            <pathurl>file%3A//D%3A/pertu/145_Pertu_Marosan_Csaba_Ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_45">
+        <name>BRASSAI20260112</name>
+        <isGood>FALSE</isGood>
+        <duration>82458</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="BRASSAI20260112">
+            <name>BRASSAI20260112</name>
+            <pathurl>file%3A//D%3A/brassai/BRASSAI20260112.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_46">
+        <name>BRASSAI20260413ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>84506</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="BRASSAI20260413ismetles">
+            <name>BRASSAI20260413ismetles</name>
+            <pathurl>file%3A//D%3A/brassai/BRASSAI20260413ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_47">
+        <name>HunyadiHunorKapitanyismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>45384</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="HunyadiHunorKapitanyismetles">
+            <name>HunyadiHunorKapitanyismetles</name>
+            <pathurl>file%3A//D%3A/499%20musor/HunyadiHunorKapitanyismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_48">
+        <name>BRASSAI20260330ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>81237</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="BRASSAI20260330ismetles">
+            <name>BRASSAI20260330ismetles</name>
+            <pathurl>file%3A//D%3A/brassai/BRASSAI20260330ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_49">
+        <name>Toth_Timar_Kincso_Katalin_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>78696</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="Toth_Timar_Kincso_Katalin_ismetles">
+            <name>Toth_Timar_Kincso_Katalin_ismetles</name>
+            <pathurl>file%3A//D%3A/502%20musor/Toth_Timar_Kincso_Katalin_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_50">
+        <name>ViragAndrasIsmetles</name>
+        <isGood>FALSE</isGood>
+        <duration>40117</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="ViragAndrasIsmetles">
+            <name>ViragAndrasIsmetles</name>
+            <pathurl>file%3A//D%3A/497%20musor/ViragAndrasIsmetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_51">
+        <name>OPRAKARACSONY2025Ismetlesjoo</name>
+        <isGood>FALSE</isGood>
+        <duration>104980</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="OPRAKARACSONY2025Ismetlesjoo">
+            <name>OPRAKARACSONY2025Ismetlesjoo</name>
+            <pathurl>file%3A//D%3A/498%20musor/OPRAKARACSONY2025Ismetlesjoo.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_52">
+        <name>03_KEPVISELOFORUM20260330ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>32616</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="03_KEPVISELOFORUM20260330ismetles">
+            <name>03_KEPVISELOFORUM20260330ismetles</name>
+            <pathurl>file%3A//D%3A/504%20musor/03_KEPVISELOFORUM20260330ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_53">
+        <name>05_TANACSULES20260331ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>113338</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="05_TANACSULES20260331ismetles">
+            <name>05_TANACSULES20260331ismetles</name>
+            <pathurl>file%3A//D%3A/504%20musor/05_TANACSULES20260331ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_54">
+        <name>BRASSAI20260223ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>83640</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="BRASSAI20260223ismetles">
+            <name>BRASSAI20260223ismetles</name>
+            <pathurl>file%3A//D%3A/brassai/BRASSAI20260223ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_55">
+        <name>BRASSAI20260309_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>84265</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="BRASSAI20260309_ismetles">
+            <name>BRASSAI20260309_ismetles</name>
+            <pathurl>file%3A//D%3A/brassai/BRASSAI20260309_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_56">
+        <name>135_Pertu_Toth_Abigelismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>119646</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="135_Pertu_Toth_Abigelismetles">
+            <name>135_Pertu_Toth_Abigelismetles</name>
+            <pathurl>file%3A//D%3A/pertu/135_Pertu_Toth_Abigelismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_57">
+        <name>TOTH_TIMAR_KINCSO_1_2</name>
+        <isGood>FALSE</isGood>
+        <duration>78696</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="TOTH_TIMAR_KINCSO_1_2">
+            <name>TOTH_TIMAR_KINCSO_1_2</name>
+            <pathurl>file%3A//D%3A/502%20musor/TOTH_TIMAR_KINCSO_1_2.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_58">
+        <name>M15BACON2026ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>72596</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="M15BACON2026ismetles">
+            <name>M15BACON2026ismetles</name>
+            <pathurl>file%3A//D%3A/503%20musor/M15BACON2026ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_59">
+        <name>BRASSAI20260202ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>81750</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="BRASSAI20260202ismetles">
+            <name>BRASSAI20260202ismetles</name>
+            <pathurl>file%3A//D%3A/brassai/BRASSAI20260202ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_60">
+        <name>BUGLYASUTO_ismetles_joo</name>
+        <isGood>FALSE</isGood>
+        <duration>174403</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="BUGLYASUTO_ismetles_joo">
+            <name>BUGLYASUTO_ismetles_joo</name>
+            <pathurl>file%3A//D%3A/500%20musor/BUGLYASUTO_ismetles_joo.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_61">
+        <name>140_Pertu_Dioszegi_Laszlo_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>133885</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="140_Pertu_Dioszegi_Laszlo_ismetles">
+            <name>140_Pertu_Dioszegi_Laszlo_ismetles</name>
+            <pathurl>file%3A//D%3A/pertu/140_Pertu_Dioszegi_Laszlo_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_62">
+        <name>KOLUMBANSANYIKAismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>84410</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="KOLUMBANSANYIKAismetles">
+            <name>KOLUMBANSANYIKAismetles</name>
+            <pathurl>file%3A//D%3A/501%20musor/KOLUMBANSANYIKAismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_63">
+        <name>KEPVISELOFORUM20260309</name>
+        <isGood>FALSE</isGood>
+        <duration>20335</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="KEPVISELOFORUM20260309">
+            <name>KEPVISELOFORUM20260309</name>
+            <pathurl>file%3A//D%3A/503%20musor/KEPVISELOFORUM20260309.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_64">
+        <name>Krall_Kalman_csontkovacs_Ismetles_joo</name>
+        <isGood>FALSE</isGood>
+        <duration>44880</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="Krall_Kalman_csontkovacs_Ismetles_joo">
+            <name>Krall_Kalman_csontkovacs_Ismetles_joo</name>
+            <pathurl>file%3A//D%3A/500%20musor/Krall_Kalman_csontkovacs_Ismetles_joo.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_65">
+        <name>06_PERTU Health Pirlea Alessandra_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>51777</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="06_PERTU Health Pirlea Alessandra_ismetles">
+            <name>06_PERTU Health Pirlea Alessandra_ismetles</name>
+            <pathurl>file%3A//D%3A/PERTUHEALTH/06_PERTU%20Health%20Pirlea%20Alessandra_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_66">
+        <name>BRASSAI20260126ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>83771</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="BRASSAI20260126ismetles">
+            <name>BRASSAI20260126ismetles</name>
+            <pathurl>file%3A//D%3A/brassai/BRASSAI20260126ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_67">
+        <name>BISZKARACSONYIVASARismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>49977</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="BISZKARACSONYIVASARismetles">
+            <name>BISZKARACSONYIVASARismetles</name>
+            <pathurl>file%3A//D%3A/497%20musor/BISZKARACSONYIVASARismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_68">
+        <name>OREGEKBAROT2025ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>52020</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="OREGEKBAROT2025ismetles">
+            <name>OREGEKBAROT2025ismetles</name>
+            <pathurl>file%3A//D%3A/500%20musor/OREGEKBAROT2025ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_69">
+        <name>BRASSAI20260302_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>82705</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="BRASSAI20260302_ismetles">
+            <name>BRASSAI20260302_ismetles</name>
+            <pathurl>file%3A//D%3A/brassai/BRASSAI20260302_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_70">
+        <name>BRASSAI20260209ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>85401</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="BRASSAI20260209ismetles">
+            <name>BRASSAI20260209ismetles</name>
+            <pathurl>file%3A//D%3A/brassai/BRASSAI20260209ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_71">
+        <name>ADVENT4_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>24433</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="ADVENT4_ismetles">
+            <name>ADVENT4_ismetles</name>
+            <pathurl>file%3A//D%3A/497%20musor/ADVENT4_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_72">
+        <name>134_Pertu_Virag_AndrasIsmetles</name>
+        <isGood>FALSE</isGood>
+        <duration>118164</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="134_Pertu_Virag_AndrasIsmetles">
+            <name>134_Pertu_Virag_AndrasIsmetles</name>
+            <pathurl>file%3A//D%3A/pertu/134_Pertu_Virag_AndrasIsmetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_73">
+        <name>TANACSULES2025dec30ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>66718</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="TANACSULES2025dec30ismetles">
+            <name>TANACSULES2025dec30ismetles</name>
+            <pathurl>file%3A//D%3A/498%20musor/TANACSULES2025dec30ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_74">
+        <name>BRASSAI20260323ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>82950</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="BRASSAI20260323ismetles">
+            <name>BRASSAI20260323ismetles</name>
+            <pathurl>file%3A//D%3A/brassai/BRASSAI20260323ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_75">
+        <name>04_Pertu Health Kaloz Janos musor_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>53003</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="04_Pertu Health Kaloz Janos musor_ismetles">
+            <name>04_Pertu Health Kaloz Janos musor_ismetles</name>
+            <pathurl>file%3A//D%3A/PERTUHEALTH/04_Pertu%20Health%20Kaloz%20Janos%20musor_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_76">
+        <name>OREGEKVARGYAS2026_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>33771</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="OREGEKVARGYAS2026_ismetles">
+            <name>OREGEKVARGYAS2026_ismetles</name>
+            <pathurl>file%3A//D%3A/502%20musor/OREGEKVARGYAS2026_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_77">
+        <name>144_Pertu_Gog_Aniko_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>142316</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="144_Pertu_Gog_Aniko_ismetles">
+            <name>144_Pertu_Gog_Aniko_ismetles</name>
+            <pathurl>file%3A//D%3A/pertu/144_Pertu_Gog_Aniko_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_78">
+        <name>07_PERTU Health Nagy Rozsnyai Annamaria_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>56677</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="07_PERTU Health Nagy Rozsnyai Annamaria_ismetles">
+            <name>07_PERTU Health Nagy Rozsnyai Annamaria_ismetles</name>
+            <pathurl>file%3A//D%3A/PERTUHEALTH/07_PERTU%20Health%20Nagy%20Rozsnyai%20Annamaria_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_79">
+        <name>146_Pertu_Szin_Janos_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>144328</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="146_Pertu_Szin_Janos_ismetles">
+            <name>146_Pertu_Szin_Janos_ismetles</name>
+            <pathurl>file%3A//D%3A/pertu/146_Pertu_Szin_Janos_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_80">
+        <name>M15BODVAJ2026ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>89466</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="M15BODVAJ2026ismetles">
+            <name>M15BODVAJ2026ismetles</name>
+            <pathurl>file%3A//D%3A/503%20musor/M15BODVAJ2026ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+    <clip id="clip_81">
+        <name>142_Pertu_Vida_Agnes_ismetles</name>
+        <isGood>FALSE</isGood>
+        <duration>131923</duration>
+        <rate>
+            <ntsc>FALSE</ntsc>
+            <timebase>25</timebase>
+        </rate>
+        <file id="142_Pertu_Vida_Agnes_ismetles">
+            <name>142_Pertu_Vida_Agnes_ismetles</name>
+            <pathurl>file%3A//D%3A/pertu/142_Pertu_Vida_Agnes_ismetles.mp4</pathurl>
+            <timecode>
+                <string>00:00:00:00</string>
+                <displayformat>NDF</displayformat>
+                <rate>
+                    <ntsc>FALSE</ntsc>
+                    <timebase>25</timebase>
+                </rate>
+            </timecode>
+        </file>
+    </clip>
+</xmeml>
