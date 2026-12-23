@@ -55,16 +55,22 @@ A működő hardveres enkóder Wireshark-mentésének elemzése alapján ezek a 
 - **OS:** Linux Mint 22.3 (`UBUNTU_CODENAME=noble`, Ubuntu 24.04 alap)
 - **CPU:** Intel Core i7-4770 (3.4 GHz)
 - **Hálózati interfészek:** `enp2s0` (LAN), `tailscale0` (VPN)
-- **Projekt mappa a gépen:** `~/erd-tv-stream` (SSH remote: `git@github.com:zsoca000/erd-tv-stream.git`)
-- **Már telepítve:** `ffmpeg`, `tcpdump`, `git`, `python3`, `openssh-server`
-- **Még hiányzik:** `tsduck` (`tsp`), `python3-venv` (`.venv` létrehozása)
+- **Projekt mappa a gépen:** `~/projects/erd-tv-stream` (SSH remote: `git@github.com:zsoca000/erd-tv-stream.git`)
+- **Telepítve és ellenőrizve:** `ffmpeg`, `tcpdump`, `git`, `python3`, `python3-venv` (`.venv`), `openssh-server`, `tsduck` (`tsp 3.46-5001`)
+
+### Helyi teszt eredménye (2026-12-23, `tcpdump` + `analyze_pcap.py`, 4000 csomag)
+- **UDP payload:** `1316 byte` (`4000 / 4000` – 100%, `--enforce-burst`)
+- **Átlagos bitráta:** `4.0009 Mbps` CBR (TSDuck PCR becslés: `4,000,000 b/s`, `0` hiba)
+- **Csomagközi idő (`dt`):** `p50=2.633 ms`, `p95=4.608 ms`, `max=9.988 ms` *(referencia enkóder: `p50=2.629 ms`, `p95=3.520 ms`)*
+- **PID-ek:** `0x100` (MPEG-2 Video / PCR), `0x102` (MP2 Audio 192 kbps), `0x1fff` (Null stuffing), `0x20` (PMT), `0x0` (PAT), `0x11` (SDT: `ERD TV`)
 
 ---
 
 ## Következő lépések (Checklist)
 - [x] Linux Mint PC-re internet-hozzáférés, Tailscale, `openssh-server`, `ffmpeg`, `tcpdump`, `git`, `python3` telepítve.
-- [x] Kód átvitele GitHubon keresztül (`https://github.com/zsoca000/erd-tv-stream.git`) + `~/erd-tv-stream` klónozva.
+- [x] Kód átvitele GitHubon keresztül (`https://github.com/zsoca000/erd-tv-stream.git`) + `~/projects/erd-tv-stream` klónozva.
 - [x] `FFmpeg + TSDuck` teszt-streamelő szkript (`stream/streamer.py`) és `pcap` ellenőrző szkript (`stream/analyze_pcap.py`) elkészítve.
-- [ ] GitHub SSH kulcs felvétele (pushhoz a Linux gépről) és `tsduck` + `python3-venv` telepítése.
-- [ ] Helyi VLC (unicast) + `tcpdump` pacing teszt elvégzése az i7-4770-es gépen.
-- [ ] Éles teszt a DIGI HG8121H GE portján (2. dedikált NIC beszerzése/bekötése után).
+- [x] GitHub SSH kulcs felvétele, `tsduck` (`tsp 3.46-5001`) és `python3-venv` (`.venv`) telepítése.
+- [x] Helyi VLC (unicast) + `tcpdump` pacing teszt sikeresen elvégezve az i7-4770-es gépen (`100% 1316 B`, `4.0009 Mbps`, `p50=2.633 ms`).
+- [ ] Éles teszt a DIGI HG8121H GE portján (2. dedikált NIC / USB-Ethernet beszerzése és bekötése után, tiszta 25 fps-es tesztvideóval).
+- [ ] **2. Blokk:** Műsorlista-kezelő, ütemező és folyamatos (24/7) playout architektúra + `systemd` real-time szolgáltatás.

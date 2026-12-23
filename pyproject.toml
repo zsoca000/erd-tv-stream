@@ -11,3 +11,6 @@ dependencies = []
 programme = [
     "pandas>=2.0",
 ]
+
+[tool.setuptools.packages.find]
+include = ["stream*"]
