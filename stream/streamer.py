@@ -43,18 +43,16 @@ def build_ffmpeg_cmd(args: argparse.Namespace) -> list[str]:
         "-vf", (
             "bwdif=mode=0:parity=-1:deint=interlaced,"
             "fps=25,"
-            "scale=iw*sar:ih,"
-            "scale=1024:576:force_original_aspect_ratio=decrease,"
-            "pad=1024:576:(ow-iw)/2:(oh-ih)/2,"
-            "scale=720:576:flags=lanczos,"
+            "scale=w='if(gt(dar,16/9),720,trunc(576*dar*45/64/2)*2)':"
+            "h='if(gt(dar,16/9),trunc(720/(dar*45/64)/2)*2,576)':flags=lanczos,"
+            "pad=720:576:(ow-iw)/2:(oh-ih)/2,"
             "setsar=64/45,"
             "setdar=16/9,"
             "format=yuv420p"
         ),
         "-c:v", "mpeg2video",
         "-b:v", args.video_bitrate,
-        "-minrate", args.video_bitrate,
-        "-maxrate", args.video_bitrate,
+        "-maxrate", "3550k",
         "-bufsize", "1835k",
         "-mbd", "rd",
         "-trellis", "2",
@@ -153,7 +151,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--local-ip", "-l", default="", help="Kimenő hálózati kártya IP-je (pl. 192.168.0.75)")
     parser.add_argument("--src-port", type=int, default=0, help="Forrás UDP port (opcionális, pl. 4000)")
     parser.add_argument("--bitrate", "-b", type=int, default=4_000_000, help="Teljes TS bitráta bps-ben (alap: 4000000)")
-    parser.add_argument("--video-bitrate", default="3300k", help="Videó bitráta (alap: 3300k)")
+    parser.add_argument("--video-bitrate", default="3350k", help="Videó bitráta (alap: 3350k)")
     parser.add_argument("--service-name", default="ERD TV", help="SDT service_name (alap: ERD TV)")
     parser.add_argument("--service-provider", default="ERD TV", help="SDT service_provider (alap: ERD TV)")
     parser.add_argument("--loop", action="store_true", help="Videó végtelenített ismétlése")

@@ -4,8 +4,8 @@
 A jelenlegi, hangos külső hardveres enkóder (és hosszú távon a régi Windows PC + DeckLink Mini Monitor SDI kártya) teljes kiváltása egy csendes, szoftveres megoldással, amely közvetlenül a DIGI (RCS & RDS) által elvárt IP multicast MPEG-2 TS jelet állítja elő.
 
 A projektet két egymásra épülő blokkra bontottuk:
-- **1. Blokk (Aktív):** Hardver, hálózati bekötés és egyetlen tetszőleges videófájl megbízható, DIGI-kompatibilis streamelése (burst-mentes CBR).
-- **2. Blokk (Későbbi):** Műsorlista-kezelő, naptár/idősáv alapú ütemező (fix műsorok + üres részek automatikus kitöltése), opcionális logó overlay, interaktív webes (HTML) kezelőfelület.
+- **1. Blokk (Kész – PoC igazolva):** Hardver, két hálózati kártyás bekötés és egyetlen tetszőleges videófájl megbízható, DIGI-kompatibilis streamelése (burst-mentes CBR) — éles DIGI kábeltévén sikeresen tesztelve!
+- **2. Blokk (Következő fázis):** Műsorlista-kezelő, naptár/idősáv alapú ütemező (fix műsorok + üres részek automatikus kitöltése), 24/7 folyamatos playout + `systemd` real-time szolgáltatás, opcionális logó overlay, interaktív webes (HTML) kezelőfelület.
 
 ---
 
@@ -53,16 +53,24 @@ A működő hardveres enkóder Wireshark-mentésének elemzése alapján ezek a 
 ## Aktuális környezet (Linux Mint célgép)
 - **Host / SSH alias:** `erd-tv-mint` (a gép Tailscale-nevén; a konkrét címek nincsenek a repóban)
 - **OS:** Linux Mint 22.3 (`UBUNTU_CODENAME=noble`, Ubuntu 24.04 alap)
-- **CPU:** Intel Core i7-4770 (3.4 GHz)
-- **Hálózati interfészek:** `enp2s0` (LAN), `tailscale0` (VPN)
+- **CPU:** Intel Core i7-4770 (3.4 GHz), alaplap: ASRock B85M-HDS
+- **Hálózati interfészek:**
+  - `enx00e04c680d29` (USB-Ethernet): LAN / internet / SSH / Tailscale (DHCP, rendszerszintű autoconnect – bejelentkezés nélkül is elérhető)
+  - `enp2s0` (alaplapi Realtek Gigabit, `digi-ont` profil): dedikált DIGI ONT port (`192.168.0.75/32`, gateway és DNS üres, IPv6 tiltva, `239.67.0.0/24` multicast útvonal)
+  - `tailscale0`: VPN (Tailscale)
 - **Projekt mappa a gépen:** `~/projects/erd-tv-stream` (SSH remote: `git@github.com:zsoca000/erd-tv-stream.git`)
 - **Telepítve és ellenőrizve:** `ffmpeg`, `tcpdump`, `git`, `python3`, `python3-venv` (`.venv`), `openssh-server`, `tsduck` (`tsp 3.46-5001`)
 
-### Helyi teszt eredménye (2026-12-23, `tcpdump` + `analyze_pcap.py`, 4000 csomag)
-- **UDP payload:** `1316 byte` (`4000 / 4000` – 100%, `--enforce-burst`)
-- **Átlagos bitráta:** `4.0009 Mbps` CBR (TSDuck PCR becslés: `4,000,000 b/s`, `0` hiba)
-- **Csomagközi idő (`dt`):** `p50=2.633 ms`, `p95=4.608 ms`, `max=9.988 ms` *(referencia enkóder: `p50=2.629 ms`, `p95=3.520 ms`)*
-- **PID-ek:** `0x100` (MPEG-2 Video / PCR), `0x102` (MP2 Audio 192 kbps), `0x1fff` (Null stuffing), `0x20` (PMT), `0x0` (PAT), `0x11` (SDT: `ERD TV`)
+### Teszteredmények (2026-12-23)
+- **Helyi `tcpdump` + `analyze_pcap.py` (4000 csomag):**
+  - **UDP payload:** `1316 byte` (`4000 / 4000` – 100%, `--enforce-burst`)
+  - **Átlagos bitráta:** `4.0009 Mbps` CBR (TSDuck PCR becslés: `4,000,000 b/s`, `0` hiba)
+  - **Csomagközi idő (`dt`):** `p50=2.633 ms`, `p95=4.608 ms`, `max=9.988 ms` *(referencia enkóder: `p50=2.629 ms`, `p95=3.520 ms`)*
+  - **PID-ek:** `0x100` (MPEG-2 Video / PCR), `0x102` (MP2 Audio 192 kbps), `0x1fff` (Null stuffing), `0x20` (PMT), `0x0` (PAT), `0x11` (SDT: `ERD TV`)
+- **Éles DIGI kábeltévés próba (Huawei HG8121H GE port):**
+  - `192.168.0.75:4000 → 239.67.0.10:4000`, `1000 Mbps` link, `0` hiba / `0` dropped csomag.
+  - Sikeresen megjelent a TV-n több valós adásanyaggal (Vargyas Karácsony, Szüreti felvonulás, Pertu 182, 521-es Tanácsülés).
+  - Az egylépéses Lanczos skálázással (`1920×1080 → 720×576`) és `-b:v 3350k -maxrate 3550k` VBV beállítással jó kép- és hangminőséget adott.
 
 ---
 
@@ -72,5 +80,5 @@ A működő hardveres enkóder Wireshark-mentésének elemzése alapján ezek a 
 - [x] `FFmpeg + TSDuck` teszt-streamelő szkript (`stream/streamer.py`) és `pcap` ellenőrző szkript (`stream/analyze_pcap.py`) elkészítve.
 - [x] GitHub SSH kulcs felvétele, `tsduck` (`tsp 3.46-5001`) és `python3-venv` (`.venv`) telepítése.
 - [x] Helyi VLC (unicast) + `tcpdump` pacing teszt sikeresen elvégezve az i7-4770-es gépen (`100% 1316 B`, `4.0009 Mbps`, `p50=2.633 ms`).
-- [ ] Éles teszt a DIGI HG8121H GE portján (2. dedikált NIC / USB-Ethernet beszerzése és bekötése után, tiszta 25 fps-es tesztvideóval).
-- [ ] **2. Blokk:** Műsorlista-kezelő, ütemező és folyamatos (24/7) playout architektúra + `systemd` real-time szolgáltatás.
+- [x] 2 hálózati kártyás bekötés (`enx00e04c680d29` LAN + `enp2s0` `digi-ont` `192.168.0.75/32`) és **éles DIGI TV próba sikeres (PoC kész!)**.
+- [ ] **2. Blokk:** Műsorlista-kezelő, ütemező és folyamatos (24/7) playout architektúra + `systemd` real-time szolgáltatás (és későbbi finomhangolás).
