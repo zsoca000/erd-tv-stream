@@ -6,13 +6,25 @@ Részletes projektterv és aktuális állapot: [PROJECT.md](PROJECT.md)
 
 ## Mappaszerkezet
 
-- `stream/` – **1. Blokk (Aktív): IP streamelés és hálózati elemzés**
-  - `streamer.py` – Linuxos `FFmpeg + TSDuck` burst-mentes CBR streamer
+- `erdtv/` – **2. Blokk (Aktív): ütemező és 24/7 playout**
+  - `db.py` – az SQLite adatbázis 4 táblája (`videos`, `schedule`, `history`, `state`)
+  - `library.py` – beolvasó: a `media/` mappa videóit felvezeti a `videos` táblába
+  - `config.py` – a `config.toml` beolvasása
+- `config.toml` – beállítások (kimenet, fix műsorsávok, Fill-szabály, jelszó)
+- `stream/` – **1. Blokk: IP streamelés és hálózati elemzés**
+  - `streamer.py` – önálló `FFmpeg + TSDuck` CBR streamer (diagnosztikához)
   - `analyze_pcap.py` – `.pcap` / `.pcapng` csomagütemezés- és PID-elemző
-  - `legacy/` – Korábbi Windows-os FFmpeg próbálkozások (`stream.py`, `stream_v2.py`)
-  - *(Gitből kizárva: `samples/` videók és `encoder-packets.pcapng`)*
 - `docs/` – **Dokumentáció és specifikációk**
   - `RCS - IP Contribution Specification v1.4-1.pdf` – DIGI műszaki előírás
   - `LINUX_SETUP.md` – Linux Mint PC telepítési és tesztelési útmutató
-- `programme/` – **2. Blokk (Későbbi): Műsorszerkesztés és lejátszási listák**
-  - Meglévő Blackmagic Media Express XML generáló szkriptek és listák
+- *(Gitből kizárva: `media/` – a videók, `data/` – az adatbázis)*
+
+## Új videók felvétele
+
+Másold a videót a `media/` mappába (almappába is lehet, pl. `media/PERTU/`).
+A beolvasó magától felveszi:
+
+```bash
+.venv/bin/python -m erdtv.library           # egyszeri átnézés
+.venv/bin/python -m erdtv.library --watch   # folyamatos figyelés (percenként)
+```

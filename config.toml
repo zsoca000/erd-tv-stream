@@ -1,0 +1,44 @@
+# ERD TV playout – beállítások
+# Ritkán változó, kézzel szerkeszthető értékek. Módosítás után a szolgáltatásokat újra kell indítani.
+
+[paths]
+# A videók helye (almappák is jók); a beolvasó ezt figyeli. Relatív útvonal = a projekthez képest.
+# Teszt: a projekt alatti media/ (gitből kizárva). Éles: külön meghajtó, pl. "/srv/erdtv/media".
+# Az adatbázis a videókat ehhez a mappához KÉPEST tárolja, így áthelyezéskor csak ezt a sort kell átírni.
+media_dir = "media"
+database  = "data/erdtv.db"  # az SQLite adatbázis fájl (a projekt alatt, gitből kizárva)
+logo      = "assets/logo.png"
+
+[library]
+scan_interval_sec = 60       # milyen gyakran nézze át a media/ mappát
+settle_sec = 60              # ennyi ideje nem változhatott a fájl (még másolás alatt lehet)
+extensions = [".mp4", ".mov", ".mkv", ".mxf", ".ts", ".avi"]
+
+[output]
+dest_ip    = "239.67.0.10"   # éles: 239.67.0.10 | teszt: a laptop IP-je (unicast)
+port       = 4000
+local_ip   = ""              # éles: "192.168.0.75" (DIGI port) | teszt: üres
+bitrate    = 4000000
+service_name     = "ERD TV"
+service_provider = "ERD TV"
+
+[fill]
+min_repeat_hours = 48        # egy anyag ennyi órán belül nem kerül újra adásba a Fill által
+
+[web]
+port = 8080
+password = ""                # NE ide írd: a config.local.toml-ba (gitből kizárva); üresen a weboldal nem indul el
+
+# Fix műsorsávok: csak vizuális segédlet a naptárban (az operátor tölti fel őket).
+# weekday: 1 = hétfő ... 7 = vasárnap; start: helyi idő
+[[fixed_slot]]
+weekday = 1
+start = "20:00"
+duration_min = 60
+label = "Hétfő: Pertu + Brassai"     # TODO: pontos időpont / hossz
+
+[[fixed_slot]]
+weekday = 4
+start = "20:00"
+duration_min = 120
+label = "Csütörtöki fix műsor"

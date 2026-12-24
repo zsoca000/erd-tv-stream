@@ -81,4 +81,16 @@ A működő hardveres enkóder Wireshark-mentésének elemzése alapján ezek a 
 - [x] GitHub SSH kulcs felvétele, `tsduck` (`tsp 3.46-5001`) és `python3-venv` (`.venv`) telepítése.
 - [x] Helyi VLC (unicast) + `tcpdump` pacing teszt sikeresen elvégezve az i7-4770-es gépen (`100% 1316 B`, `4.0009 Mbps`, `p50=2.633 ms`).
 - [x] 2 hálózati kártyás bekötés (`enx00e04c680d29` LAN + `enp2s0` `digi-ont` `192.168.0.75/32`) és **éles DIGI TV próba sikeres (PoC kész!)**.
-- [ ] **2. Blokk:** Műsorlista-kezelő, ütemező és folyamatos (24/7) playout architektúra + `systemd` real-time szolgáltatás (és későbbi finomhangolás).
+- [ ] **2. Blokk** (részletes terv: webes ütemező + 24/7 playout, „futószalagos” képkocka-kapcsolóval):
+  - [x] 1. fázis: takarítás (régi `programme/` és `stream/legacy/` törölve), SQLite adatbázis (`erdtv/db.py`), beolvasó (`erdtv/library.py`), tesztvideók a `media/` mappában
+  - [ ] 2. fázis: playout motor (kicsomagolók → Python rakodó → állandó enkóder → `tsp`), várakozó kép, visszaszámláló
+  - [ ] 3. fázis: weboldal (heti naptár, drag & drop, állapotsáv, Stop / Start / Adás kikapcsolása)
+  - [ ] 4. fázis: Fill + fix sávok + „tervezett eddig” vonalzó
+  - [ ] 5. fázis: `systemd` szolgáltatások, tűzfal (`ufw`), 24 órás tartós teszt
+- [ ] **Későbbi fejlesztések (ötletek):**
+  - Logó-overlay (állandó sarokembléma) a műsorokon
+  - Automatikus műsorajánló kép (a következő műsorok listája) két műsor közé
+  - Közösségi média- és elérhetőség-bejátszások (reklámszerű képernyők) a műsorok között
+  - Saját háttérzene a várakozó képhez (most egy generált dummy szól)
+  - Nagy, külön HDD-s videótár (`/srv/erdtv/media`, ext4), címkék és mappánkénti Fill-szabályok
+  - Adásnapló-riportok (as-run export)

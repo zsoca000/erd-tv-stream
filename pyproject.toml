@@ -13,4 +13,4 @@ programme = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["stream*"]
+include = ["erdtv*", "stream*"]

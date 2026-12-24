@@ -19,3 +19,7 @@ venv/
 # OS & editor files
 .DS_Store
 Thumbs.db
+
+# Futásidejű adatok (playout)
+media/
+data/
