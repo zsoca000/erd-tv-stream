@@ -1,0 +1,11 @@
+# Helyi beállítások – másold config.local.toml néven (az gitből kizárt), és írd át.
+# Ami itt szerepel, felülírja a config.toml azonos értékét; a többi marad.
+
+[web]
+password = "valami-eros-jelszo"
+
+[output]
+# Teszt: a laptop IP-je (unicast) vagy 127.0.0.1 (helyi mérés). Éles DIGI-adásnál töröld ezt a két sort,
+# és állítsd be: local_ip = "192.168.0.75" (a DIGI felőli kártya címe).
+dest_ip  = "192.168.x.y"
+local_ip = ""

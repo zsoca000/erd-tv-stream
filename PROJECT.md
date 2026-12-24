@@ -83,10 +83,31 @@ A működő hardveres enkóder Wireshark-mentésének elemzése alapján ezek a 
 - [x] 2 hálózati kártyás bekötés (`enx00e04c680d29` LAN + `enp2s0` `digi-ont` `192.168.0.75/32`) és **éles DIGI TV próba sikeres (PoC kész!)**.
 - [ ] **2. Blokk** (részletes terv: webes ütemező + 24/7 playout, „futószalagos” képkocka-kapcsolóval):
   - [x] 1. fázis: takarítás (régi `programme/` és `stream/legacy/` törölve), SQLite adatbázis (`erdtv/db.py`), beolvasó (`erdtv/library.py`), tesztvideók a `media/` mappában
-  - [ ] 2. fázis: playout motor (kicsomagolók → Python rakodó → állandó enkóder → `tsp`), várakozó kép, visszaszámláló
-  - [ ] 3. fázis: weboldal (heti naptár, drag & drop, állapotsáv, Stop / Start / Adás kikapcsolása)
+  - [x] 2. fázis: playout motor (kicsomagolók → Python rakodó → állandó enkóder → `tsp`), várakozó kép, visszaszámláló, parancssori vezérlő (`erdtv/ctl.py`)
+    - Helyi mérés (2026-12-24, `127.0.0.1`): 100% 1316 B, `4.0001 Mbps`, `p50=2.633 ms`, a váltások alatt sincs 50 ms-nál hosszabb szünet; TSDuck: 0 CC-hiba, 0 PCR/PTS ugrás, PCR jitter < 1 ms
+    - Laptopos VLC-próba (2026-12-24, unicast a laptop IP-jére, `4000`-es port, a LAN kártyán): kép, hang, visszaszámláló és váltások rendben
+    - Stop/Start a falióra szerinti pozíción folytat; összeomlás és újraindítás után is a jó helyről folytat; hiányzó fájl helyett várakozó kép + adásnapló bejegyzés
+    - Minőség-ellenőrzés (2026-12-24): az élő lánc képkockára ugyanazt adja, mint az 1. blokk DIGI-n igazolt kódolása (PSNR azonos). A reklámoknál látható csempésedés a gyors átúszásoknál a tartalomból fakad (MPEG-2, 3,35 Mbps), nem regresszió; az „rc buffer underflow” figyelmeztetés ugyanitt az 1. blokkban is előjön (`vbv_warnings` az állapotban)
+  - [x] 3. fázis: weboldal (heti naptár, drag & drop, állapotsáv, Stop / Start / Adás kikapcsolása) – `erdtv/web/`, FastAPI + FullCalendar, HTTP Basic jelszó
+    - A naptár maga a **terv**, bárhol szerkeszthető (a múlt halványítva, a futó elem is): a lejátszó másodpercenként újraolvassa, és mindig azt adja, ami a terv szerint *most* van (a falióra szerinti pozícióból). Adás közben a „most”-ot érintő módosításra rákérdez; Stop alatt szabadon lehet pakolni. Az „Adásnapló” gomb a ténylegesen leadottat mutatja (csak olvasható)
+    - Két elem soha nem fedhet át (húzás közben tiltva + szerver). A videók a tervben egész másodpercre lefelé kerekített hosszal, így az illesztés pontos (nincs átfedés, nincs rés). Illesztés csak átfedésnél: egy elemre ejtve annak végére, belelógó végnél a következő elejéig tolódik
+    - Időtengely-nagyítás (`−`/`+`, Ctrl + görgő, 1 sor = 30 perc … 30 mp); a vékony elemek címkével, a szinte láthatatlanok „N rövid elem” csomagként (egyben húzható, kattintásra elemenként listáz). Saját, másodpercenként frissülő „most” vonal
+    - Ha a futó videónak csak a hossza/felirata változik, a lejátszó nem nyitja újra a fájlt (nincs ugrás)
+    - Tesztek (2026-12-24): API-hívások + valódi (headless) Firefox WebDriver BiDi egérhúzással; Stop → futó elem törlése → új elem a „most” alá → Start: a falióra szerinti pozíción indul
+    - Külön „Videótár” fül: cím, kategória, Fill-engedély szerkesztése a központi adatbázisban; kategóriák (név + szín) szerkesztése
+    - A naptárban a blokkok a kategória színével; a visszaszámláló blokkok külön (sraffozott, óra ikon) stílussal
+    - Előkészítve: `categories` tábla (Műsor, Pertu, Brassai, Reklám), új videó kategóriája a mappája alapján
+    - Előkészítve: `episode` (adásszám, pl. 497) – a beolvasó a „497 musor” mappanévből tölti, a Videótárban javítható
   - [ ] 4. fázis: Fill + fix sávok + „tervezett eddig” vonalzó
-  - [ ] 5. fázis: `systemd` szolgáltatások, tűzfal (`ufw`), 24 órás tartós teszt
+    - `erdtv/fill.py`: csak az üres részeket tölti a vonalzóig, a kézzel betett elemeket nem bántja; ne legyen gyakori ismétlés (`[fill] min_repeat_hours`, csak `fill_allowed` videók); a fix sáv előtti maradékba visszaszámláló (felirat a következő műsor kategóriájából)
+    - Vonalzó a naptárban (húzható, `state.planned_until`), „Fill” gomb a felületen; a fix sávok csak vizuális segédlet (nincs automatikus kitöltés beléjük)
+  - [ ] 5. fázis: `systemd` szolgáltatások (`erdtv-playout`, `erdtv-web`, `erdtv-library`; újraindítás hiba esetén, magasabb prioritás a playoutnak), tűzfal (`ufw`: a 8080-as port tiltása az `enp2s0`-n), NTP-időszinkron ellenőrzése, 24 órás tartós teszt (`vbv_warnings`, `stall_frames` figyelése)
+- [ ] **Nyitott hibák, apróságok (következő körben):**
+  - **A laptop VLC-je leáll, amikor Stopot nyomunk** (a műsorváltásokat jól kezeli). Gépen belül nem reprodukálható: a felvett adatfolyam a Stop körül hibátlan (CC/PCR/PTS rendben, DTS–PCR ráhagyás 190–720 ms), és a Stop ugyanazt a forrást adja, mint a „Technikai szünet”; egy helyi élő VLC-vétel Stop–Start alatt is futott. Gyanú: a Windowsos VLC hardveres dekódolása. Teendő: a VLC-ben kikapcsolni a hardveres dekódolást, ill. a VLC üzenetnaplóját (részletesség 2) megnézni a leálláskor. Tesztpéldány: `ERDTV_CONFIG=<másik config.toml>` (külön adatbázis + kimenet), `ERDTV_ENCODER_LOGLEVEL=warning`
+  - A rövid elemek címkéje ráfedhet a közvetlenül utána jövő rövid műsor címére (rávitt egérrel előrejön) – szebb elhelyezés kell
+  - Egyéb szépséghibák a felületen (az operátori használat alapján)
+- [ ] **Hiányzó adatok (a felhasználótól):** a várakozó kép elérhetősége (telefon / e-mail), a hétfői Pertu + Brassai sáv pontos kezdése és hossza, saját háttérzene; a Kuka (`~/.local/share/Trash`, kb. 30 GB, benne 1999-es DV-kazetta digitalizálások) sorsa
+- [ ] **Élesítés előtt:** a `config.local.toml`-ból törölni a teszt-célcímet (így a `config.toml` éles `239.67.0.10`-je él), `local_ip = "192.168.0.75"`, `enp2s0` bekötve; erős webes jelszó a `config.local.toml`-ban
 - [ ] **Későbbi fejlesztések (ötletek):**
   - Logó-overlay (állandó sarokembléma) a műsorokon
   - Automatikus műsorajánló kép (a következő műsorok listája) két műsor közé
@@ -94,3 +115,4 @@ A működő hardveres enkóder Wireshark-mentésének elemzése alapján ezek a 
   - Saját háttérzene a várakozó képhez (most egy generált dummy szól)
   - Nagy, külön HDD-s videótár (`/srv/erdtv/media`, ext4), címkék és mappánkénti Fill-szabályok
   - Adásnapló-riportok (as-run export)
+  - Képminőség-kísérlet (DIGI-n tesztelendő): nyitott GOP + jelenetváltás-felismerés (`-sc_threshold` alap, `+cgop` nélkül). A gyors átúszású reklámoknál (pl. BRASSOISZINHAZREKLAM) a 3,35 Mbps-os MPEG-2 csempésedik; ez a beállítás a mérés szerint +0,8 dB átlagos PSNR-t ad, a legrosszabb kockákon alig javít. (A nemlineáris kvantálás rontott.)

@@ -1,0 +1,1 @@
+"""A webes kezelőfelület."""

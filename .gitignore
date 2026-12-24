@@ -23,3 +23,6 @@ Thumbs.db
 # Futásidejű adatok (playout)
 media/
 data/
+
+# Helyi beállítások (jelszó, gépre jellemző címek)
+config.local.toml

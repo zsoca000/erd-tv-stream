@@ -15,12 +15,21 @@ settle_sec = 60              # ennyi ideje nem változhatott a fájl (még máso
 extensions = [".mp4", ".mov", ".mkv", ".mxf", ".ts", ".avi"]
 
 [output]
-dest_ip    = "239.67.0.10"   # éles: 239.67.0.10 | teszt: a laptop IP-je (unicast)
+dest_ip    = "239.67.0.10"   # éles (DIGI multicast) | teszthez a config.local.toml-ban: a laptop IP-je vagy 127.0.0.1
 port       = 4000
 local_ip   = ""              # éles: "192.168.0.75" (DIGI port) | teszt: üres
 bitrate    = 4000000
 service_name     = "ERD TV"
 service_provider = "ERD TV"
+
+[standby]
+# Várakozó kép: Stop gomb, ill. ha nincs betervezett műsor vagy hibás egy fájl.
+title   = "Technikai szünet"
+contact = ""                         # pl. "Tel.: 0700 000 000 · erdtv@example.ro" (üres = nem látszik)
+music   = "assets/standby_music.mp3" # háttérzene (üres = csend); ez szól a visszaszámláló alatt is
+
+[countdown]
+default_label = "Következik: Erdővidék TV" # ha a visszaszámláló blokknak nincs saját felirata
 
 [fill]
 min_repeat_hours = 48        # egy anyag ennyi órán belül nem kerül újra adásba a Fill által

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ERD TV playout</title>
+  <link rel="icon" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/vendor/fullcalendar.min.js"></script>
+  <script src="/static/vendor/fullcalendar-hu.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="erd">ERD</span><span class="tv">TV</span> <small>playout</small></div>
+    <nav>
+      <button class="tab active" data-tab="schedule">Műsorrend</button>
+      <button class="tab" data-tab="library">Videótár</button>
+    </nav>
+    <div id="status">
+      <span id="mode-badge" class="badge">…</span>
+      <div class="now">
+        <div id="now-title">–</div>
+        <div id="now-sub" class="muted">–</div>
+      </div>
+      <div class="controls">
+        <button id="btn-stop" class="warn" title="Várakozó kép – a jel tovább megy">⏸ Stop</button>
+        <button id="btn-start" class="go" title="Folytatás a falióra szerinti pozíción">▶ Start</button>
+        <button id="btn-off" class="danger" title="A stream teljes leállítása">⏻ Adás ki</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Műsorrend ===== -->
+    <section id="tab-schedule" class="tab-page active">
+      <aside id="sidebar">
+        <input id="side-search" type="search" placeholder="Keresés a tárban…">
+        <div id="side-cats" class="chips"></div>
+        <div class="special" id="countdown-src" title="Húzd a naptárba – kitöltő képernyő a következő műsor előtt">
+          <span class="cd-icon">⏱</span>
+          <div><b>Visszaszámláló</b><div class="muted">kitöltő képernyő · alapból 5 perc</div></div>
+        </div>
+        <div id="side-list"></div>
+        <p class="hint">Húzd a videót a naptárba: oda kerül, ahová ejted. Ha egy másik elemre ejted, annak a végére illeszkedik.</p>
+      </aside>
+      <div id="calendar"></div>
+    </section>
+
+    <!-- ===== Videótár ===== -->
+    <section id="tab-library" class="tab-page">
+      <div class="lib-wrap">
+        <div class="lib-main">
+          <div class="lib-tools">
+            <input id="lib-search" type="search" placeholder="Keresés cím, fájl, adásszám szerint…">
+            <select id="lib-cat"><option value="">Minden kategória</option></select>
+            <span id="lib-count" class="muted"></span>
+          </div>
+          <table id="lib-table">
+            <thead><tr>
+              <th>Cím</th><th>Kategória</th><th>Adásszám</th><th>Hossz</th>
+              <th title="A Fill automatikusan beteheti">Fill</th><th>Utoljára adva</th><th>Fájl</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <aside class="cat-panel">
+          <h3>Kategóriák</h3>
+          <p class="muted">A szín a naptárban látszik. A „mappa” alá kerülő új videók automatikusan ebbe a kategóriába kerülnek.</p>
+          <table id="cat-table">
+            <thead><tr><th></th><th>Név</th><th>Mappa</th><th>db</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <button id="cat-add">+ Új kategória</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Elem részletei (kattintásra) -->
+  <dialog id="item-dialog">
+    <form method="dialog">
+      <h3 id="dlg-title"></h3>
+      <div id="dlg-body"></div>
+      <div class="dlg-actions">
+        <button value="delete" id="dlg-delete" class="danger">Törlés</button>
+        <button value="save" id="dlg-save" class="go">Mentés</button>
+        <button value="cancel">Bezár</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

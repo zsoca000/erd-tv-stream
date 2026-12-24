@@ -1,7 +1,9 @@
 """Beolvasó: a media/ mappa videóit felvezeti a `videos` táblába.
 
 Bemenet:  a media/ mappa (és almappái) videófájljai
-Kimenet:  sorok a `videos` táblában (cím, hossz, útvonal); eltűnt fájl → missing = 1
+Kimenet:  sorok a `videos` táblában (cím, hossz, útvonal, alapértelmezett kategória a mappa szerint,
+          adásszám a "497 musor" jellegű mappanévből); eltűnt fájl → missing = 1.
+          A kézzel szerkesztett mezőket (cím, kategória, adásszám, fill) soha nem írja felül.
 
 Futtatás:
     python -m erdtv.library           # egyszeri átnézés
@@ -102,9 +104,10 @@ def scan(conn, cfg: dict, skip: dict[str, float]) -> None:
                 log.info("Frissítve: %s (%.0f s)", rel, duration)
             else:
                 conn.execute(
-                    "INSERT INTO videos(path, title, folder, duration_sec, size_bytes, mtime, added_at) "
-                    "VALUES (?, ?, ?, ?, ?, ?, ?)",
-                    (rel, file.stem, folder, duration, st.st_size, st.st_mtime, db.utcnow()),
+                    "INSERT INTO videos(path, title, folder, category_id, episode, duration_sec, size_bytes, "
+                    "mtime, added_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (rel, file.stem, folder, db.default_category(conn, folder), db.episode_from_path(rel),
+                     duration, st.st_size, st.st_mtime, db.utcnow()),
                 )
                 added += 1
                 log.info("Új videó: %s (%.0f s)", rel, duration)
