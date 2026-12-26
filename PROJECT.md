@@ -11,8 +11,8 @@ A projektet két egymásra épülő blokkra bontottuk:
 
 ## 1. Blokk: Technikai paraméterek és megállapítások
 
-### Referencia-stream ([encoder-packets.pcapng](stream/encoder-packets.pcapng))
-A működő hardveres enkóder Wireshark-mentésének elemzése alapján ezek a **ténylegesen elfogadott** paraméterek (eltérésekkel a [szerződéses PDF-hez](stream/RCS%20-%20IP%20Contribution%20Specification%20v1.4-1.pdf) képest):
+### Referencia-stream (`encoder-packets.pcapng` (nincs a repóban))
+A működő hardveres enkóder Wireshark-mentésének elemzése alapján ezek a **ténylegesen elfogadott** paraméterek (eltérésekkel a [szerződéses PDF-hez](docs/RCS%20-%20IP%20Contribution%20Specification%20v1.4-1.pdf) képest):
 
 | Paraméter | Szerződéses PDF (v1.4) | Valós működő encoder (`pcapng`) |
 | :--- | :--- | :--- |
@@ -27,7 +27,7 @@ A működő hardveres enkóder Wireshark-mentésének elemzése alapján ezek a 
 | **PID-ek** | Video = PCR PID | PMT: `0x20`, Video/PCR: **`0x100`**, Audio: **`0x102`** |
 | **PSI/SI táblák** | `Nume_canal` / `DIGI` | `service_name=ERD TV`, `service_provider=ERD TV` |
 
-### Miért bukott el a korábbi Windows + FFmpeg próba ([stream.py](stream/stream.py), [stream_v2.py](stream/stream_v2.py))?
+### Miért bukott el a korábbi Windows + FFmpeg próba (`stream.py`, `stream_v2.py`, már törölve)?
 1. **Csomag-burstök (batch-elés):** Az FFmpeg alapértelmezett `udp://` kimenete nem egyenletes ~2.63 ms-onként küldi a 1316 byte-os csomagokat, hanem lökésszerűen. A broadcast központ kis puffere ezt nem tolerálja.
 2. **Eltérő paraméterek:** `3000k` volt `4000k` helyett, illetve `Nume_canal`/`DIGI` metaadatok voltak az `ERD TV` helyett.
 
@@ -55,7 +55,7 @@ A működő hardveres enkóder Wireshark-mentésének elemzése alapján ezek a 
 - **OS:** Linux Mint 22.3 (`UBUNTU_CODENAME=noble`, Ubuntu 24.04 alap)
 - **CPU:** Intel Core i7-4770 (3.4 GHz), alaplap: ASRock B85M-HDS
 - **Hálózati interfészek:**
-  - `enx00e04c680d29` (USB-Ethernet): LAN / internet / SSH / Tailscale (DHCP, rendszerszintű autoconnect – bejelentkezés nélkül is elérhető)
+  - USB-Ethernet kártya: LAN / internet / SSH / Tailscale (DHCP, rendszerszintű autoconnect – bejelentkezés nélkül is elérhető)
   - `enp2s0` (alaplapi Realtek Gigabit, `digi-ont` profil): dedikált DIGI ONT port (`192.168.0.75/32`, gateway és DNS üres, IPv6 tiltva, `239.67.0.0/24` multicast útvonal)
   - `tailscale0`: VPN (Tailscale)
 - **Projekt mappa a gépen:** `~/projects/erd-tv-stream` (SSH remote: `git@github.com:zsoca000/erd-tv-stream.git`)
@@ -80,7 +80,7 @@ A működő hardveres enkóder Wireshark-mentésének elemzése alapján ezek a 
 - [x] `FFmpeg + TSDuck` teszt-streamelő szkript (`stream/streamer.py`) és `pcap` ellenőrző szkript (`stream/analyze_pcap.py`) elkészítve.
 - [x] GitHub SSH kulcs felvétele, `tsduck` (`tsp 3.46-5001`) és `python3-venv` (`.venv`) telepítése.
 - [x] Helyi VLC (unicast) + `tcpdump` pacing teszt sikeresen elvégezve az i7-4770-es gépen (`100% 1316 B`, `4.0009 Mbps`, `p50=2.633 ms`).
-- [x] 2 hálózati kártyás bekötés (`enx00e04c680d29` LAN + `enp2s0` `digi-ont` `192.168.0.75/32`) és **éles DIGI TV próba sikeres (PoC kész!)**.
+- [x] 2 hálózati kártyás bekötés (USB-Ethernet LAN + `enp2s0` `digi-ont` `192.168.0.75/32`) és **éles DIGI TV próba sikeres (PoC kész!)**.
 - [ ] **2. Blokk** (részletes terv: webes ütemező + 24/7 playout, „futószalagos” képkocka-kapcsolóval):
   - [x] 1. fázis: takarítás (régi `programme/` és `stream/legacy/` törölve), SQLite adatbázis (`erdtv/db.py`), beolvasó (`erdtv/library.py`), tesztvideók a `media/` mappában
   - [x] 2. fázis: playout motor (kicsomagolók → Python rakodó → állandó enkóder → `tsp`), várakozó kép, visszaszámláló, parancssori vezérlő (`erdtv/ctl.py`)

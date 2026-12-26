@@ -3,7 +3,7 @@ name = "erd-tv-stream"
 version = "0.1.0"
 description = "Software playout and DIGI-compliant MPEG-2 TS IP streamer for ERD TV"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.110",   # webes kezelőfelület (erdtv/web)
     "uvicorn>=0.29",
