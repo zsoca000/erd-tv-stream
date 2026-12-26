@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # ERDTV_CONFIG: másik konfigurációs fájl (pl. tesztpéldányhoz, külön adatbázissal és kimenettel)
 CONFIG_FILE = Path(os.environ.get("ERDTV_CONFIG") or ROOT / "config.toml")
-# Mellette a gitből kizárt helyi fájl: jelszó és a gépre/hálózatra jellemző értékek (minta: config.local.example.toml)
+# Mellette a gitből kizárt helyi fájl: a gépenként eltérő értékek (minta: config.local.example.toml)
 LOCAL_FILE = CONFIG_FILE.with_name(CONFIG_FILE.stem + ".local.toml")
 
 

@@ -38,7 +38,6 @@ min_repeat_hours = 48        # cél: ennyi órán belül ne ismétlődjön (ha n
 [web]
 port = 8080
 allow_history_delete = true   # teszteléshez; élesben false (a napló a leadott adás bizonylata)
-password = ""                # NE ide írd: a config.local.toml-ba (gitből kizárva); üresen a weboldal nem indul el
 
 # Fix műsorsávok: csak vizuális segédlet a naptárban (az operátor tölti fel őket).
 # weekday: 1 = hétfő ... 7 = vasárnap; start: helyi idő

@@ -4,7 +4,7 @@ Bemenet:  a böngésző kérései (kattintások, behúzás, szerkesztés)
 Kimenet:  sorok a `schedule`, `videos`, `categories` táblában; parancs a `state.mode` kulcsban
           (a playout ezt olvassa – közvetlenül nem beszélnek egymással)
 
-Futtatás:  python -m erdtv.web      → http://<gép>:8080  (jelszó: config.local.toml [web] password)
+Futtatás:  python -m erdtv.web      → http://<gép>:8080
 
 API röviden (minden válasz JSON):
     GET    /api/state                   mi megy most, üzemmód, motor él-e, következő elem
@@ -47,19 +47,22 @@ OVERLAP_TOLERANCE = 0.001  # mp; gyakorlatilag nulla: két elem soha nem fut egy
 app = FastAPI(title="ERD TV playout", docs_url=None, redoc_url=None)
 
 
-# ------------------------------------------------------------------ jelszó (HTTP Basic)
+# ------------------------------------------------------------------ belépés (HTTP Basic)
 @app.middleware("http")
-async def require_password(request: Request, call_next):
-    expected = CFG["web"].get("password") or ""
-    if not expected:   # üres jelszóval soha nem engedünk be senkit
-        return Response("Nincs beállítva webes jelszó (config.local.toml)", status_code=503)
+async def require_login(request: Request, call_next):
+    user, password = CFG["web"].get("username") or "", CFG["web"].get("password") or ""
+    if not (user and password):   # hiányos beállítással soha nem engedünk be senkit
+        return Response("A belépés nincs beállítva", status_code=503)
     header = request.headers.get("authorization", "")
     if header.startswith("Basic "):
         try:
-            _, _, password = base64.b64decode(header[6:]).decode().partition(":")
+            given_user, _, given_password = base64.b64decode(header[6:]).decode().partition(":")
         except Exception:
-            password = ""
-        if secrets.compare_digest(password.encode(), expected.encode()):
+            given_user = given_password = ""
+        # mindkettőt ellenőrizzük (nem rövidre zárva), hogy a válaszidő ne árulja el, melyik volt rossz
+        ok_user = secrets.compare_digest(given_user.encode(), user.encode())
+        ok_password = secrets.compare_digest(given_password.encode(), password.encode())
+        if ok_user and ok_password:
             response = await call_next(request)
             if request.url.path.startswith("/api/"):
                 response.headers["Cache-Control"] = "no-store"   # mindig friss adat, ne a böngésző tárából

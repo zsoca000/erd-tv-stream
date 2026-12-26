@@ -2,7 +2,8 @@
 # Ami itt szerepel, felülírja a config.toml azonos értékét; a többi marad.
 
 [web]
-password = "valami-eros-jelszo"
+username = ""
+password = ""
 
 [output]
 # Teszt: a laptop IP-je (unicast) vagy 127.0.0.1 (helyi mérés). Éles DIGI-adásnál töröld ezt a két sort,

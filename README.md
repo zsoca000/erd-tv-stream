@@ -18,7 +18,7 @@ Részletes projektterv és aktuális állapot: [PROJECT.md](PROJECT.md)
     - `encoder.py` – állandóan futó MPEG-2 enkóder + TSDuck csomagütemező
   - `web/` – a webes kezelőfelület: `app.py` (FastAPI szerver + API), `static/` (oldal, FullCalendar naptár)
 - `assets/` – logó (`logo.png`) és a várakozó kép háttérzenéje (most egy generált dummy)
-- `config.toml` – beállítások (kimenet, fix műsorsávok, Fill-szabály, jelszó)
+- `config.toml` – beállítások (kimenet, fix műsorsávok, Fill-szabály)
 - `stream/` – **1. Blokk: IP streamelés és hálózati elemzés**
   - `streamer.py` – önálló `FFmpeg + TSDuck` CBR streamer (diagnosztikához)
   - `analyze_pcap.py` – `.pcap` / `.pcapng` csomagütemezés- és PID-elemző
@@ -60,19 +60,16 @@ A kimenet címe a `config.toml` `[output]` részében van (éles: `239.67.0.10` 
 
 ## Helyi beállítások (`config.local.toml`)
 
-A jelszó és a gépre/hálózatra jellemző értékek nem kerülnek gitbe: a `config.local.toml` (gitből kizárva) felülírja a
-`config.toml` azonos értékeit. Első telepítéskor:
+A gépenként eltérő értékek a `config.local.toml`-ba kerülnek, amely felülírja a `config.toml` azonos értékeit. Első telepítéskor:
 
 ```bash
-cp config.local.example.toml config.local.toml   # majd írd át: webes jelszó, teszt-célcím
+cp config.local.example.toml config.local.toml   # majd töltsd ki
 ```
-
-Jelszó nélkül a weboldal nem indul el.
 
 ## Webes kezelőfelület
 
 ```bash
-.venv/bin/python -m erdtv.web                    # http://<gép>:8080 (jelszó: config.local.toml [web] password)
+.venv/bin/python -m erdtv.web                    # http://<gép>:8080
 ```
 
 - LAN-ról: `http://<a gép LAN IP-je>:8080`, Tailscale-ről: `http://<a gép Tailscale-neve>:8080`

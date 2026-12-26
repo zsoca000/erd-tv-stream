@@ -88,7 +88,7 @@ A működő hardveres enkóder Wireshark-mentésének elemzése alapján ezek a 
     - Laptopos VLC-próba (2026-12-24, unicast a laptop IP-jére, `4000`-es port, a LAN kártyán): kép, hang, visszaszámláló és váltások rendben
     - Stop/Start a falióra szerinti pozíción folytat; összeomlás és újraindítás után is a jó helyről folytat; hiányzó fájl helyett várakozó kép + adásnapló bejegyzés
     - Minőség-ellenőrzés (2026-12-24): az élő lánc képkockára ugyanazt adja, mint az 1. blokk DIGI-n igazolt kódolása (PSNR azonos). A reklámoknál látható csempésedés a gyors átúszásoknál a tartalomból fakad (MPEG-2, 3,35 Mbps), nem regresszió; az „rc buffer underflow” figyelmeztetés ugyanitt az 1. blokkban is előjön (`vbv_warnings` az állapotban)
-  - [x] 3. fázis: weboldal (heti naptár, drag & drop, állapotsáv, Stop / Start / Adás kikapcsolása) – `erdtv/web/`, FastAPI + FullCalendar, HTTP Basic jelszó
+  - [x] 3. fázis: weboldal (heti naptár, drag & drop, állapotsáv, Stop / Start / Adás kikapcsolása) – `erdtv/web/`, FastAPI + FullCalendar, HTTP Basic belépés
     - A naptár maga a **terv**, bárhol szerkeszthető (a múlt halványítva, a futó elem is): a lejátszó másodpercenként újraolvassa, és mindig azt adja, ami a terv szerint *most* van (a falióra szerinti pozícióból). Adás közben a „most”-ot érintő módosításra rákérdez; Stop alatt szabadon lehet pakolni. Az „Adásnapló” gomb a ténylegesen leadottat mutatja (csak olvasható)
     - Két elem soha nem fedhet át (húzás közben tiltva + szerver). A videók a tervben egész másodpercre lefelé kerekített hosszal, így az illesztés pontos (nincs átfedés, nincs rés). Illesztés csak átfedésnél: egy elemre ejtve annak végére, belelógó végnél a következő elejéig tolódik
     - Időtengely-nagyítás (`−`/`+`, Ctrl + görgő, 1 sor = 30 perc … 30 mp); a vékony elemek címkével, a szinte láthatatlanok „N rövid elem” csomagként (egyben húzható, kattintásra elemenként listáz). Saját, másodpercenként frissülő „most” vonal
@@ -110,7 +110,7 @@ A működő hardveres enkóder Wireshark-mentésének elemzése alapján ezek a 
   - A rövid elemek címkéje ráfedhet a közvetlenül utána jövő rövid műsor címére (rávitt egérrel előrejön) – szebb elhelyezés kell
   - Egyéb szépséghibák a felületen (az operátori használat alapján)
 - [ ] **Hiányzó adatok (a felhasználótól):** a várakozó kép elérhetősége (telefon / e-mail), a hétfői Pertu + Brassai sáv pontos kezdése és hossza, saját háttérzene; a Kuka (`~/.local/share/Trash`, kb. 30 GB, benne 1999-es DV-kazetta digitalizálások) sorsa
-- [ ] **Élesítés előtt:** a `config.toml`-ban `allow_history_delete = false`; a `config.local.toml`-ból törölni a teszt-célcímet (így a `config.toml` éles `239.67.0.10`-je él), `local_ip = "192.168.0.75"`, `enp2s0` bekötve; erős webes jelszó a `config.local.toml`-ban
+- [ ] **Élesítés előtt:** a `config.toml`-ban `allow_history_delete = false`; a `config.local.toml`-ból törölni a teszt-célcímet (így a `config.toml` éles `239.67.0.10`-je él), `local_ip = "192.168.0.75"`, `enp2s0` bekötve
 - [ ] **Későbbi fejlesztések (ötletek):**
   - Reklámok ütemezése (egyelőre kézzel): megrendelésenként fizetett darabszám, időszakos kampányok, ezek automatikus elosztása
   - Automatikus műsorajánló, amelyet a Fill tesz be a műsorok közé
