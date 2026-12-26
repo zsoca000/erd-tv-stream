@@ -1,4 +1,4 @@
-"""Parancssori vezérlő – teszteléshez és vészhelyzetre (a weboldal ugyanezt csinálja majd).
+"""Parancssori vezérlő – teszteléshez és vészhelyzetre (a weboldallal azonos szabályokkal).
 
     python -m erdtv.ctl status                       # mi megy most, üzemmód, állapot
     python -m erdtv.ctl mode standby|on_air|off      # Stop / Start / Adás kikapcsolása
@@ -15,7 +15,7 @@ import argparse
 import math
 from datetime import datetime, timedelta, timezone
 
-from erdtv import config, db
+from erdtv import config, db, schedule
 
 
 def local(iso: str | None) -> str:
@@ -37,7 +37,7 @@ def main() -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status")
     m = sub.add_parser("mode")
-    m.add_argument("mode", choices=["on_air", "standby", "off"])
+    m.add_argument("mode", choices=schedule.MODES)
     sub.add_parser("videos")
     a = sub.add_parser("add")
     a.add_argument("what", help="videó id vagy 'countdown'")
@@ -59,7 +59,7 @@ def main() -> None:
 
     elif args.cmd == "mode":
         with conn:
-            db.set_state(conn, "mode", args.mode)
+            schedule.set_mode(conn, args.mode)
         print("üzemmód →", args.mode)
 
     elif args.cmd == "videos":
@@ -82,19 +82,17 @@ def main() -> None:
         if args.what == "countdown":
             if not args.duration:
                 p.error("visszaszámlálónál kötelező a --duration")
-            video_id, duration, kind = None, round(args.duration), "countdown"
+            video_id = None
         else:
-            row = conn.execute("SELECT * FROM videos WHERE id = ?", (int(args.what),)).fetchone()
-            if not row:
-                p.error(f"nincs {args.what} azonosítójú videó")
-            video_id, kind = row["id"], "manual"
-            duration = round(args.duration) if args.duration else max(1, math.floor(row["duration_sec"]))
-        with conn:
-            conn.execute(
-                "INSERT INTO schedule(start_at, duration_sec, video_id, kind, label) VALUES (?, ?, ?, ?, ?)",
-                (db.to_iso(start), duration, video_id, kind, args.label),
-            )
-        print(f"betéve: {local(db.to_iso(start))}  ({duration:.0f} mp)")
+            video_id = int(args.what)
+        try:
+            with conn:
+                item_id = schedule.add(conn, start, video_id,
+                                       round(args.duration) if args.duration else None, args.label)
+        except (LookupError, ValueError) as exc:
+            p.error(str(exc))
+        row = conn.execute("SELECT duration_sec FROM schedule WHERE id = ?", (item_id,)).fetchone()
+        print(f"betéve: {local(db.to_iso(start))}  ({row['duration_sec']:.0f} mp)")
 
     elif args.cmd == "list":
         day_start = datetime.now().astimezone().replace(hour=0, minute=0, second=0, microsecond=0)
@@ -113,7 +111,8 @@ def main() -> None:
 
     elif args.cmd == "clear":
         with conn:
-            n = conn.execute("DELETE FROM schedule WHERE start_at > ?", (db.to_iso(now),)).rowcount
+            future = conn.execute("SELECT id FROM schedule WHERE start_at > ?", (db.to_iso(now),)).fetchall()
+            n = schedule.delete(conn, [r["id"] for r in future])
         print(f"{n} jövőbeli elem törölve")
 
 

@@ -17,14 +17,9 @@ import random
 import sqlite3
 from datetime import datetime, timedelta, timezone
 
-from erdtv import db
+from erdtv import db, schedule
 
 MAX_DAYS = 14
-
-
-def next_label(category: str | None) -> str:
-    """Visszaszámláló felirata a következő műsor kategóriájából (ugyanaz a szabály, mint az app.js-ben)."""
-    return "Következik: " + (category if category in ("Pertu", "Brassai") else "Erdővidék TV")
 
 
 def fill(conn: sqlite3.Connection, cfg: dict, until: datetime, now: datetime | None = None) -> dict:
@@ -59,9 +54,8 @@ def fill(conn: sqlite3.Connection, cfg: dict, until: datetime, now: datetime | N
     def distance(video_id: int, t: float) -> float:
         return min((abs(t - u) for u in uses.get(video_id, [])), default=math.inf)
 
-    def insert(start: float, duration: int, video_id: int | None, kind: str, label: str) -> None:
-        conn.execute("INSERT INTO schedule(start_at, duration_sec, video_id, kind, label) VALUES (?, ?, ?, ?, ?)",
-                     (db.to_iso(datetime.fromtimestamp(start, timezone.utc)), duration, video_id, kind, label))
+    def insert(start: float, duration: int, video_id: int | None, kind: str, label: str = "") -> None:
+        schedule.insert(conn, datetime.fromtimestamp(start, timezone.utc), duration, video_id, kind, label)
 
     result = {"videos": 0, "countdowns": 0, "repeats": 0}
     t, end = math.ceil(now.timestamp()) + 1, until.timestamp()
@@ -73,18 +67,18 @@ def fill(conn: sqlite3.Connection, cfg: dict, until: datetime, now: datetime | N
         nxt = min((i for i in items if i[0] > t), default=None, key=lambda i: i[0])
         stop = min(end, nxt[0]) if nxt else end   # a következő elem vagy a vonalzó, amelyik előbb jön
         room = math.floor(stop - t)
-        fits = [v for v in videos if math.floor(v["duration_sec"]) <= room]
+        fits = [v for v in videos if schedule.video_seconds(v["duration_sec"]) <= room]
         if fits:
             best = max(fits, key=lambda v: (distance(v["id"], t), random.random()))
-            duration = math.floor(best["duration_sec"])
+            duration = schedule.video_seconds(best["duration_sec"])
             result["repeats"] += distance(best["id"], t) < min_repeat
-            insert(t, duration, best["id"], "fill", "")
+            insert(t, duration, best["id"], "fill")
             uses.setdefault(best["id"], []).append(t)
             result["videos"] += 1
             t += duration
         else:
             if room >= 1:
-                insert(t, room, None, "countdown", next_label(nxt[2] if nxt else None))
+                insert(t, room, None, "countdown", schedule.countdown_label(nxt[2] if nxt else None))
                 result["countdowns"] += 1
             t = math.ceil(stop)
     return result

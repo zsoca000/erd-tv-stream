@@ -20,11 +20,11 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from erdtv import config, db
+from erdtv import config, db, schedule
 from erdtv.playout.encoder import Pipeline
+from erdtv.playout.format import FPS, SILENCE
 from erdtv.playout.sources import (
-    FPS, SILENCE, CountdownSource, FileSource, MusicLoop, Source, StaticSource,
-    render_standby_frame,
+    CountdownSource, FileSource, MusicLoop, Source, StaticSource, render_standby_frame,
 )
 
 log = logging.getLogger("engine")
@@ -239,7 +239,7 @@ class Engine:
 
     def read_mode(self) -> None:
         mode = db.get_state(self.conn, "mode")
-        if mode not in ("on_air", "standby", "off"):
+        if mode not in schedule.MODES:
             mode = "on_air"
             with self.conn:
                 db.set_state(self.conn, "mode", mode)

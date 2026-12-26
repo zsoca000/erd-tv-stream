@@ -15,11 +15,10 @@ API röviden (minden válasz JSON):
     GET    /api/schedule?start=&end=    tervezett elemek az időszakban
     POST   /api/schedule                új elem (videó vagy visszaszámláló)
     PATCH  /api/schedule/{id}           áthelyezés / hossz / felirat
-    DELETE /api/schedule/{id}
-    POST   /api/schedule/delete         {"ids"}  több elem törlése egyszerre
-    POST   /api/history/delete          {"ids"}  több naplósor törlése (a futó kimarad)
+    POST   /api/schedule/move           {"ids", "delta_sec"}  több elem együtt
+    POST   /api/schedule/delete         {"ids"}
     GET    /api/history?start=&end=     adásnapló az időszakban
-    DELETE /api/history/{id}            naplósor törlése (teszteléshez; [web] allow_history_delete)
+    POST   /api/history/delete          {"ids"}  a futó sor kimarad ([web] allow_history_delete)
     PUT    /api/planned_until           {"until"}  a vonalzó helye
     POST   /api/fill                    {"until"}  üres részek kitöltése a vonalzóig (erdtv/fill.py)
     GET    /api/fixed_slots             fix műsorsávok (config.toml)
@@ -27,10 +26,10 @@ API röviden (minden válasz JSON):
 
 import base64
 import json
-import math
 import secrets
 import sqlite3
 import time
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 
 from fastapi import Depends, FastAPI, HTTPException, Request
@@ -38,11 +37,10 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from erdtv import config, db, fill
+from erdtv import config, db, fill, schedule
 
 CFG = config.load()
 STATIC = config.ROOT / "erdtv" / "web" / "static"
-OVERLAP_TOLERANCE = 0.001  # mp; gyakorlatilag nulla: két elem soha nem fut egyszerre
 
 app = FastAPI(title="ERD TV playout", docs_url=None, redoc_url=None)
 
@@ -90,34 +88,17 @@ def parse_time(text: str) -> datetime:
     return dt.astimezone(timezone.utc).replace(microsecond=0)
 
 
-def bump_rev(conn: sqlite3.Connection) -> None:
-    """A menetrend „verziója”: minden módosításnál nő, így a többi nyitott böngésző tudja, hogy frissítsen."""
-    rev = int(db.get_state(conn, "schedule_rev", "0") or 0) + 1
-    db.set_state(conn, "schedule_rev", str(rev))
-
-
-def check_slot(conn: sqlite3.Connection, start: datetime, duration: float, ignore_ids: set[int] = frozenset()) -> None:
-    """Az elem nem fedhet át mással. A terv bárhol szerkeszthető (múlt is): a lejátszó mindig csak azt
-    nézi, mi van a terv szerint *most*, így a múlt átírása az adást nem érinti, a futó elem cseréje
-    pedig azonnal (a falióra szerinti pozícióból) érvényesül. Ami ténylegesen lement, az adásnaplóban marad."""
-    if duration < 1:
-        raise HTTPException(400, "Túl rövid elem")
-    end = start + timedelta(seconds=duration)
-    rows = conn.execute(
-        "SELECT s.id, s.start_at, s.duration_sec, COALESCE(v.title, s.label) AS title "
-        "FROM schedule s LEFT JOIN videos v ON v.id = s.video_id "
-        "WHERE s.start_at < ? AND s.start_at > ?",
-        (db.to_iso(end), db.to_iso(start - timedelta(days=2))),
-    ).fetchall()
-    for r in rows:
-        if r["id"] in ignore_ids:
-            continue
-        o_start = db.from_iso(r["start_at"])
-        o_end = o_start + timedelta(seconds=r["duration_sec"])
-        overlap = (min(end, o_end) - max(start, o_start)).total_seconds()
-        if overlap > OVERLAP_TOLERANCE:
-            local = o_start.astimezone().strftime("%H:%M")
-            raise HTTPException(409, f"Átfedés: „{r['title'] or 'visszaszámláló'}” ({local})")
+@contextmanager
+def http_errors():
+    """A menetrend-szabályok hibái → HTTP válaszkód."""
+    try:
+        yield
+    except schedule.Overlap as exc:
+        raise HTTPException(409, str(exc))
+    except LookupError as exc:
+        raise HTTPException(404, str(exc))
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
 
 
 def schedule_row(r: sqlite3.Row) -> dict:
@@ -180,10 +161,8 @@ class ModeIn(BaseModel):
 
 @app.post("/api/mode")
 def set_mode(body: ModeIn, conn=Depends(get_conn)):
-    if body.mode not in ("on_air", "standby", "off"):
-        raise HTTPException(400, "Ismeretlen üzemmód")
-    with conn:
-        db.set_state(conn, "mode", body.mode)
+    with http_errors(), conn:
+        schedule.set_mode(conn, body.mode)
     return {"mode": body.mode}
 
 
@@ -221,7 +200,7 @@ def patch_video(video_id: int, body: VideoPatch, conn=Depends(get_conn)):
     sets = ", ".join(f"{k} = ?" for k in fields)
     with conn:
         n = conn.execute(f"UPDATE videos SET {sets} WHERE id = ?", (*fields.values(), video_id)).rowcount
-        bump_rev(conn)   # a naptárban is változhat a cím / szín
+        schedule.bump_rev(conn)   # a naptárban is változhat a cím / szín
     if not n:
         raise HTTPException(404, "Nincs ilyen videó")
     return {"ok": True}
@@ -265,7 +244,7 @@ def patch_category(cat_id: int, body: CategoryIn, conn=Depends(get_conn)):
         try:
             with conn:
                 conn.execute(f"UPDATE categories SET {sets} WHERE id = ?", (*fields.values(), cat_id))
-                bump_rev(conn)
+                schedule.bump_rev(conn)
         except sqlite3.IntegrityError:
             raise HTTPException(409, "Ilyen nevű kategória már van")
     return {"ok": True}
@@ -275,7 +254,7 @@ def patch_category(cat_id: int, body: CategoryIn, conn=Depends(get_conn)):
 def delete_category(cat_id: int, conn=Depends(get_conn)):
     with conn:
         conn.execute("DELETE FROM categories WHERE id = ?", (cat_id,))   # a videói besorolatlanok lesznek
-        bump_rev(conn)
+        schedule.bump_rev(conn)
     return {"ok": True}
 
 
@@ -307,23 +286,9 @@ def list_schedule(start: str, end: str, conn=Depends(get_conn)):
 @app.post("/api/schedule")
 def create_schedule(body: ScheduleIn, conn=Depends(get_conn)):
     start = parse_time(body.start_at)
-    if body.video_id is None:
-        kind, duration = "countdown", round(body.duration_sec or 300)
-    else:
-        video = conn.execute("SELECT * FROM videos WHERE id = ?", (body.video_id,)).fetchone()
-        if not video:
-            raise HTTPException(404, "Nincs ilyen videó")
-        # egész másodpercre lefelé: a következő elem így pontosan a végén kezdődik (nincs átfedés, nincs rés);
-        # a videó utolsó tört másodperce (jellemzően fekete) elmarad
-        kind, duration = "manual", body.duration_sec or max(1, math.floor(video["duration_sec"]))
-    with conn:
-        check_slot(conn, start, duration)
-        cur = conn.execute(
-            "INSERT INTO schedule(start_at, duration_sec, video_id, kind, label) VALUES (?, ?, ?, ?, ?)",
-            (db.to_iso(start), duration, body.video_id, kind, body.label.strip()),
-        )
-        bump_rev(conn)
-    row = conn.execute(SCHEDULE_SELECT + "WHERE s.id = ?", (cur.lastrowid,)).fetchone()
+    with http_errors(), conn:
+        item_id = schedule.add(conn, start, body.video_id, body.duration_sec, body.label)
+    row = conn.execute(SCHEDULE_SELECT + "WHERE s.id = ?", (item_id,)).fetchone()
     return schedule_row(row)   # a naptár azonnal ki tudja rajzolni
 
 
@@ -340,12 +305,12 @@ def move_schedule(body: MoveIn, conn=Depends(get_conn)):
         raise HTTPException(404, "Nincs ilyen elem")
     moved = [(r["id"], db.from_iso(r["start_at"]) + timedelta(seconds=round(body.delta_sec)), r["duration_sec"])
              for r in rows]
-    with conn:
+    with http_errors(), conn:
         for _, start, duration in moved:
-            check_slot(conn, start, duration, ignore_ids=set(body.ids))
+            schedule.check_free(conn, start, duration, ignore_ids=set(body.ids))
         conn.executemany("UPDATE schedule SET start_at = ? WHERE id = ?",
                          [(db.to_iso(start), i) for i, start, _ in moved])
-        bump_rev(conn)
+        schedule.bump_rev(conn)
     return {"ok": True}
 
 
@@ -354,11 +319,9 @@ class IdsIn(BaseModel):
 
 
 @app.post("/api/schedule/delete")
-def delete_schedule_many(body: IdsIn, conn=Depends(get_conn)):
+def delete_schedule(body: IdsIn, conn=Depends(get_conn)):
     with conn:
-        n = conn.executemany("DELETE FROM schedule WHERE id = ?", [(i,) for i in body.ids]).rowcount
-        bump_rev(conn)
-    return {"deleted": n}
+        return {"deleted": schedule.delete(conn, body.ids)}
 
 
 @app.patch("/api/schedule/{item_id}")
@@ -369,25 +332,14 @@ def patch_schedule(item_id: int, body: SchedulePatch, conn=Depends(get_conn)):
     start = parse_time(body.start_at) if body.start_at else db.from_iso(row["start_at"])
     duration = round(body.duration_sec) if body.duration_sec is not None else row["duration_sec"]
     moved = body.start_at is not None or body.duration_sec is not None
-    with conn:
+    with http_errors(), conn:
         if moved:
-            check_slot(conn, start, duration, ignore_ids={item_id})
+            schedule.check_free(conn, start, duration, ignore_ids={item_id})
         conn.execute(
             "UPDATE schedule SET start_at = ?, duration_sec = ?, label = ? WHERE id = ?",
             (db.to_iso(start), duration, row["label"] if body.label is None else body.label.strip(), item_id),
         )
-        bump_rev(conn)
-    return {"ok": True}
-
-
-@app.delete("/api/schedule/{item_id}")
-def delete_schedule(item_id: int, conn=Depends(get_conn)):
-    row = conn.execute("SELECT * FROM schedule WHERE id = ?", (item_id,)).fetchone()
-    if not row:
-        raise HTTPException(404, "Nincs ilyen elem")
-    with conn:
-        conn.execute("DELETE FROM schedule WHERE id = ?", (item_id,))
-        bump_rev(conn)
+        schedule.bump_rev(conn)
     return {"ok": True}
 
 
@@ -406,13 +358,10 @@ def set_planned_until(body: UntilIn, conn=Depends(get_conn)):
 @app.post("/api/fill")
 def run_fill(body: UntilIn, conn=Depends(get_conn)):
     until = parse_time(body.until)
-    try:
-        with conn:
-            result = fill.fill(conn, CFG, until)
-            db.set_state(conn, "planned_until", db.to_iso(until))
-            bump_rev(conn)
-    except ValueError as exc:
-        raise HTTPException(400, str(exc))
+    with http_errors(), conn:
+        result = fill.fill(conn, CFG, until)
+        db.set_state(conn, "planned_until", db.to_iso(until))
+        schedule.bump_rev(conn)
     return result
 
 
@@ -430,29 +379,14 @@ def list_history(start: str, end: str, conn=Depends(get_conn)):
 
 
 @app.post("/api/history/delete")
-def delete_history_many(body: IdsIn, conn=Depends(get_conn)):
+def delete_history(body: IdsIn, conn=Depends(get_conn)):
     if not CFG["web"].get("allow_history_delete", False):
         raise HTTPException(403, "Az adásnapló törlése le van tiltva (config: [web] allow_history_delete)")
     with conn:
         n = conn.executemany("DELETE FROM history WHERE id = ? AND ended_at IS NOT NULL",
                              [(i,) for i in body.ids]).rowcount
-        bump_rev(conn)
+        schedule.bump_rev(conn)
     return {"deleted": n}
-
-
-@app.delete("/api/history/{row_id}")
-def delete_history(row_id: int, conn=Depends(get_conn)):
-    if not CFG["web"].get("allow_history_delete", False):
-        raise HTTPException(403, "Az adásnapló törlése le van tiltva (config: [web] allow_history_delete)")
-    row = conn.execute("SELECT ended_at FROM history WHERE id = ?", (row_id,)).fetchone()
-    if not row:
-        raise HTTPException(404, "Nincs ilyen naplósor")
-    if row["ended_at"] is None:
-        raise HTTPException(409, "A most futó naplósor nem törölhető")
-    with conn:
-        conn.execute("DELETE FROM history WHERE id = ?", (row_id,))
-        bump_rev(conn)   # a nyitott böngészők frissítenek (az „Utoljára adva” is változhat)
-    return {"ok": True}
 
 
 @app.get("/api/fixed_slots")

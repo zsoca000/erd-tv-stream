@@ -3,9 +3,7 @@
 Minden forrás ugyanazt tudja: `next_frame()` → (kép, hang) egy képkockányi adat, vagy None,
 ha épp nincs kész kocka. A rakodó nem tudja (és nem is kell tudnia), honnan jön a kép.
 
-Házi formátum (minden forrás ezt adja):
-    kép:  720×576, yuv420p, 25 fps  → 622 080 bájt / kocka
-    hang: 48 kHz, sztereó, 16 bit   → 1920 minta = 7680 bájt / kocka
+A házi formátum (amit minden forrás ad): format.py
 
 A DIGI-s kép 16:9-re nyújtva jelenik meg (SAR 64:45), ezért a grafikákat (logó, feliratok)
 1024×576-os „széles” vásznon rajzoljuk, és utána nyomjuk össze 720 szélesre.
@@ -16,7 +14,6 @@ Források:
     StaticSource     – egyetlen kép végtelenítve (várakozó kép), alatta zene; azonnal kész
 """
 
-import fcntl
 import json
 import logging
 import os
@@ -25,12 +22,9 @@ import subprocess
 import threading
 from pathlib import Path
 
-WIDTH, HEIGHT, FPS = 720, 576, 25
-SAMPLE_RATE = 48000
-SAMPLES_PER_FRAME = SAMPLE_RATE // FPS                 # 1920
-VIDEO_FRAME_BYTES = WIDTH * HEIGHT * 3 // 2             # 622 080
-AUDIO_FRAME_BYTES = SAMPLES_PER_FRAME * 2 * 2           # 7680 (2 csatorna × 2 bájt)
-SILENCE = bytes(AUDIO_FRAME_BYTES)
+from erdtv.playout.format import (
+    AUDIO_FRAME_BYTES, FPS, HEIGHT, SAMPLE_RATE, SILENCE, VIDEO_FRAME_BYTES, WIDTH, big_pipe,
+)
 
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -51,14 +45,6 @@ FILE_VIDEO_FILTER = (
 )
 
 log = logging.getLogger("sources")
-
-
-def _big_pipe(fd: int) -> None:
-    """1 MB-os csőpuffer (alap: 64 kB), hogy a kép és a hang ne akassza meg egymást."""
-    try:
-        fcntl.fcntl(fd, fcntl.F_SETPIPE_SZ, 1 << 20)
-    except OSError:
-        pass
 
 
 def _escape_path(path: Path) -> str:
@@ -156,14 +142,14 @@ class _FfmpegSource(Source):
         pass_fds: tuple = ()
         if self.has_audio:
             a_read, a_write = os.pipe()
-            _big_pipe(a_write)
+            big_pipe(a_write)
             pass_fds = (a_write,)
             cmd = [c.replace("pipe:AUDIO", f"pipe:{a_write}") for c in cmd]
         self.proc = subprocess.Popen(
             cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, stdin=subprocess.DEVNULL,
             pass_fds=pass_fds,
         )
-        _big_pipe(self.proc.stdout.fileno())
+        big_pipe(self.proc.stdout.fileno())
         if a_write is not None:
             os.close(a_write)
             threading.Thread(target=self._read_audio, args=(a_read,), daemon=True).start()
@@ -330,10 +316,3 @@ def render_standby_frame(title: str, contact: str, logo: Path, workdir: Path) ->
     if len(out) != VIDEO_FRAME_BYTES:
         raise RuntimeError(f"A várakozó kép mérete hibás: {len(out)} bájt")
     return out
-
-
-def black_frame() -> bytes:
-    """Fekete kocka (Y=16, U=V=128) – végső tartalék, ha semmi más nincs."""
-    y = bytes([16]) * (WIDTH * HEIGHT)
-    uv = bytes([128]) * (WIDTH * HEIGHT // 2)
-    return y + uv

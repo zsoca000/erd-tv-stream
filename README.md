@@ -10,13 +10,16 @@ Részletes projektterv és aktuális állapot: [PROJECT.md](PROJECT.md)
   - `db.py` – az SQLite adatbázis táblái (`categories`, `videos`, `schedule`, `history`, `state`)
   - `library.py` – beolvasó: a `media/` mappa videóit felvezeti a `videos` táblába
   - `config.py` – a `config.toml` beolvasása
+  - `schedule.py` – a menetrend szabályai (átfedés, hossz, visszaszámláló felirata, üzemmód); web, ctl és Fill közös kódja
   - `fill.py` – az üres műsoridő automatikus kitöltése a vonalzóig
   - `ctl.py` – parancssori vezérlő (Stop/Start/Off, menetrend, adásnapló) – teszteléshez, vészhelyzetre
   - `playout/` – a lejátszó („futószalag”):
+    - `format.py` – a házi kép- és hangformátum
     - `sources.py` – kicsomagolók: videófájl, visszaszámláló, várakozó kép (+ háttérzene)
     - `engine.py` – a „rakodó”: menetrend követése, képkocka-pontos váltás, adásnapló
     - `encoder.py` – állandóan futó MPEG-2 enkóder + TSDuck csomagütemező
   - `web/` – a webes kezelőfelület: `app.py` (FastAPI szerver + API), `static/` (oldal, FullCalendar naptár)
+- `tests/` – automatikus tesztek: `.venv/bin/python -m unittest`
 - `assets/` – logó (`logo.png`) és a várakozó kép háttérzenéje (most egy generált dummy)
 - `config.toml` – beállítások (kimenet, fix műsorsávok, Fill-szabály)
 - `stream/` – **1. Blokk: IP streamelés és hálózati elemzés**

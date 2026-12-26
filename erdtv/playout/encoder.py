@@ -16,7 +16,7 @@ import queue
 import subprocess
 import threading
 
-from erdtv.playout.sources import FPS, HEIGHT, SAMPLE_RATE, WIDTH, _big_pipe
+from erdtv.playout.format import FPS, HEIGHT, SAMPLE_RATE, WIDTH, big_pipe
 
 log = logging.getLogger("encoder")
 
@@ -85,14 +85,14 @@ class Pipeline:
 
     def start(self) -> None:
         a_read, a_write = os.pipe()
-        _big_pipe(a_write)
+        big_pipe(a_write)
         self.encoder = subprocess.Popen(
             build_encoder_cmd(self.out, a_read),
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
             pass_fds=(a_read,),
         )
         os.close(a_read)
-        _big_pipe(self.encoder.stdin.fileno())
+        big_pipe(self.encoder.stdin.fileno())
         self.tsp = subprocess.Popen(
             build_tsp_cmd(self.out), stdin=self.encoder.stdout, stderr=subprocess.PIPE,
         )
