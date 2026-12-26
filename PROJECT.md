@@ -74,6 +74,18 @@ A működő hardveres enkóder Wireshark-mentésének elemzése alapján ezek a 
 
 ---
 
+## Folytatás innen (2026-12-26 esti állapot)
+
+Az 1–4. fázis kész és pusholva; a felhasználó szerint minden funkció működik. Következik az **5. fázis**, ebben a sorrendben (a tervet a munka előtt egyeztetni):
+
+1. `systemd`: `erdtv-playout` (magasabb prioritás, újraindítás hiba esetén), `erdtv-web`, `erdtv-library` (`--watch`); bootkor, bejelentkezés nélkül. Unit fájlok a repóba, titkok nélkül.
+2. `ufw`: 8080 tiltva az `enp2s0`-n, LAN-ról és Tailscale-ről elérhető; az SSH ne záródjon ki. NTP-időszinkron ellenőrzése.
+3. Indulási akadás javítása: hosszú videó közepén indulva kb. 1,5–2 mp-ig nincs új kép (`stall_frames` kb. 40–60; `playout/engine.py`, `sources.py`).
+4. **Helyi** 24 órás teszt (nem a DIGI felé): `stall_frames`, `resyncs`, `pipeline_restarts`, `vbv_warnings`, memória, pcap-ellenőrzés, reboot utáni automatikus indulás.
+5. Csak ezután felügyelt, 1–2 órás DIGI-próba alacsony nézettségű időben (az új lejátszó a DIGI-n még nem volt tesztelve), utána élesítés (lásd „Élesítés előtt”).
+
+Javaslat, még nem jóváhagyott: napi adatbázis-mentés; a `stream/streamer.py` törlése (a lejátszó kiváltja). Nyitott kérdés: a DIGI-előírás PDF-je maradjon-e a nyilvános repóban. A `sudo` jelszót kér, azokat a parancsokat a felhasználó futtatja.
+
 ## Következő lépések (Checklist)
 - [x] Linux Mint PC-re internet-hozzáférés, Tailscale, `openssh-server`, `ffmpeg`, `tcpdump`, `git`, `python3` telepítve.
 - [x] Kód átvitele GitHubon keresztül (`https://github.com/zsoca000/erd-tv-stream.git`) + `~/projects/erd-tv-stream` klónozva.
