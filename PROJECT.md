@@ -98,19 +98,24 @@ A működő hardveres enkóder Wireshark-mentésének elemzése alapján ezek a 
     - A naptárban a blokkok a kategória színével; a visszaszámláló blokkok külön (sraffozott, óra ikon) stílussal
     - Előkészítve: `categories` tábla (Műsor, Pertu, Brassai, Reklám), új videó kategóriája a mappája alapján
     - Előkészítve: `episode` (adásszám, pl. 497) – a beolvasó a „497 musor” mappanévből tölti, a Videótárban javítható
-  - [ ] 4. fázis: Fill + fix sávok + „tervezett eddig” vonalzó
-    - `erdtv/fill.py`: csak az üres részeket tölti a vonalzóig, a kézzel betett elemeket nem bántja; ne legyen gyakori ismétlés (`[fill] min_repeat_hours`, csak `fill_allowed` videók); a fix sáv előtti maradékba visszaszámláló (felirat a következő műsor kategóriájából)
-    - Vonalzó a naptárban (húzható, `state.planned_until`), „Fill” gomb a felületen; a fix sávok csak vizuális segédlet (nincs automatikus kitöltés beléjük)
+  - [x] 4. fázis: Fill + „tervezett eddig” vonalzó (`erdtv/fill.py`)
+    - A Fill a „most” és a vonalzó közti üres részeket tölti; a betett elemekhez nem nyúl. A fix sávok nem számítanak, azok is feltöltődnek, ha nincs bennük elem
+    - Csak Fill-re engedélyezett videók, reklám nem kerül be (`[fill] exclude_categories`). A legrégebben adott jön először; a `min_repeat_hours` cél, nem tiltás (kevés anyagnál ismétel, nem hagy lyukat)
+    - A vonalzó szigorú határ (semmi nem lóg túl rajta), betett elembe sem lóg bele; a maradék résbe visszaszámláló
+    - Vonalzó a naptárban (a címkéjénél fogva húzható, a naptár szélén tartva hetet lapoz, `state.planned_until`), „Fill” gomb, az ablakban a végpont pontosan is beírható
+    - Teszt (2026-12-26): külön példányon, headless Firefox: húzás, Fill (nincs rés/átfedés, kézi elem változatlan), második Fill 0 elem
   - [ ] 5. fázis: `systemd` szolgáltatások (`erdtv-playout`, `erdtv-web`, `erdtv-library`; újraindítás hiba esetén, magasabb prioritás a playoutnak), tűzfal (`ufw`: a 8080-as port tiltása az `enp2s0`-n), NTP-időszinkron ellenőrzése, 24 órás tartós teszt (`vbv_warnings`, `stall_frames` figyelése)
 - [ ] **Nyitott hibák, apróságok (következő körben):**
   - **A laptop VLC-je leáll, amikor Stopot nyomunk** (a műsorváltásokat jól kezeli). Gépen belül nem reprodukálható: a felvett adatfolyam a Stop körül hibátlan (CC/PCR/PTS rendben, DTS–PCR ráhagyás 190–720 ms), és a Stop ugyanazt a forrást adja, mint a „Technikai szünet”; egy helyi élő VLC-vétel Stop–Start alatt is futott. Gyanú: a Windowsos VLC hardveres dekódolása. Teendő: a VLC-ben kikapcsolni a hardveres dekódolást, ill. a VLC üzenetnaplóját (részletesség 2) megnézni a leálláskor. Tesztpéldány: `ERDTV_CONFIG=<másik config.toml>` (külön adatbázis + kimenet), `ERDTV_ENCODER_LOGLEVEL=warning`
   - A rövid elemek címkéje ráfedhet a közvetlenül utána jövő rövid műsor címére (rávitt egérrel előrejön) – szebb elhelyezés kell
   - Egyéb szépséghibák a felületen (az operátori használat alapján)
 - [ ] **Hiányzó adatok (a felhasználótól):** a várakozó kép elérhetősége (telefon / e-mail), a hétfői Pertu + Brassai sáv pontos kezdése és hossza, saját háttérzene; a Kuka (`~/.local/share/Trash`, kb. 30 GB, benne 1999-es DV-kazetta digitalizálások) sorsa
-- [ ] **Élesítés előtt:** a `config.local.toml`-ból törölni a teszt-célcímet (így a `config.toml` éles `239.67.0.10`-je él), `local_ip = "192.168.0.75"`, `enp2s0` bekötve; erős webes jelszó a `config.local.toml`-ban
+- [ ] **Élesítés előtt:** a `config.toml`-ban `allow_history_delete = false`; a `config.local.toml`-ból törölni a teszt-célcímet (így a `config.toml` éles `239.67.0.10`-je él), `local_ip = "192.168.0.75"`, `enp2s0` bekötve; erős webes jelszó a `config.local.toml`-ban
 - [ ] **Későbbi fejlesztések (ötletek):**
+  - Reklámok ütemezése (egyelőre kézzel): megrendelésenként fizetett darabszám, időszakos kampányok, ezek automatikus elosztása
+  - Automatikus műsorajánló, amelyet a Fill tesz be a műsorok közé
   - Logó-overlay (állandó sarokembléma) a műsorokon
-  - Automatikus műsorajánló kép (a következő műsorok listája) két műsor közé
+  - Automatikus műsorajánló kép: a következő műsorok listája (a Fill-es bejátszás alapja)
   - Közösségi média- és elérhetőség-bejátszások (reklámszerű képernyők) a műsorok között
   - Saját háttérzene a várakozó képhez (most egy generált dummy szól)
   - Nagy, külön HDD-s videótár (`/srv/erdtv/media`, ext4), címkék és mappánkénti Fill-szabályok

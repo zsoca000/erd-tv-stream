@@ -16,7 +16,12 @@ API röviden (minden válasz JSON):
     POST   /api/schedule                új elem (videó vagy visszaszámláló)
     PATCH  /api/schedule/{id}           áthelyezés / hossz / felirat
     DELETE /api/schedule/{id}
+    POST   /api/schedule/delete         {"ids"}  több elem törlése egyszerre
+    POST   /api/history/delete          {"ids"}  több naplósor törlése (a futó kimarad)
     GET    /api/history?start=&end=     adásnapló az időszakban
+    DELETE /api/history/{id}            naplósor törlése (teszteléshez; [web] allow_history_delete)
+    PUT    /api/planned_until           {"until"}  a vonalzó helye
+    POST   /api/fill                    {"until"}  üres részek kitöltése a vonalzóig (erdtv/fill.py)
     GET    /api/fixed_slots             fix műsorsávok (config.toml)
 """
 
@@ -33,7 +38,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from erdtv import config, db
+from erdtv import config, db, fill
 
 CFG = config.load()
 STATIC = config.ROOT / "erdtv" / "web" / "static"
@@ -134,7 +139,16 @@ def index():
     return FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-cache"})
 
 
-app.mount("/static", StaticFiles(directory=STATIC), name="static")
+class FreshStaticFiles(StaticFiles):
+    """A böngésző minden betöltéskor kérdezze meg, változott-e a fájl (különben frissítés után a régit mutatja)."""
+
+    def file_response(self, *args, **kwargs):
+        response = super().file_response(*args, **kwargs)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
+app.mount("/static", FreshStaticFiles(directory=STATIC), name="static")
 
 
 # ------------------------------------------------------------------ állapot és vezérlés
@@ -153,6 +167,7 @@ def get_state(conn=Depends(get_conn)):
         "engine_alive": alive,
         "schedule_rev": int(db.get_state(conn, "schedule_rev", "0") or 0),
         "next": schedule_row(nxt) if nxt else None,
+        "planned_until": db.get_state(conn, "planned_until"),
     }
 
 
@@ -331,6 +346,18 @@ def move_schedule(body: MoveIn, conn=Depends(get_conn)):
     return {"ok": True}
 
 
+class IdsIn(BaseModel):
+    ids: list[int]
+
+
+@app.post("/api/schedule/delete")
+def delete_schedule_many(body: IdsIn, conn=Depends(get_conn)):
+    with conn:
+        n = conn.executemany("DELETE FROM schedule WHERE id = ?", [(i,) for i in body.ids]).rowcount
+        bump_rev(conn)
+    return {"deleted": n}
+
+
 @app.patch("/api/schedule/{item_id}")
 def patch_schedule(item_id: int, body: SchedulePatch, conn=Depends(get_conn)):
     row = conn.execute("SELECT * FROM schedule WHERE id = ?", (item_id,)).fetchone()
@@ -361,6 +388,31 @@ def delete_schedule(item_id: int, conn=Depends(get_conn)):
     return {"ok": True}
 
 
+# ------------------------------------------------------------------ vonalzó és Fill
+class UntilIn(BaseModel):
+    until: str
+
+
+@app.put("/api/planned_until")
+def set_planned_until(body: UntilIn, conn=Depends(get_conn)):
+    with conn:
+        db.set_state(conn, "planned_until", db.to_iso(parse_time(body.until)))
+    return {"ok": True}
+
+
+@app.post("/api/fill")
+def run_fill(body: UntilIn, conn=Depends(get_conn)):
+    until = parse_time(body.until)
+    try:
+        with conn:
+            result = fill.fill(conn, CFG, until)
+            db.set_state(conn, "planned_until", db.to_iso(until))
+            bump_rev(conn)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+    return result
+
+
 # ------------------------------------------------------------------ adásnapló, fix sávok
 @app.get("/api/history")
 def list_history(start: str, end: str, conn=Depends(get_conn)):
@@ -372,6 +424,32 @@ def list_history(start: str, end: str, conn=Depends(get_conn)):
         (db.to_iso(e), db.utcnow(), db.to_iso(s)),
     ).fetchall()
     return [dict(r) for r in rows]
+
+
+@app.post("/api/history/delete")
+def delete_history_many(body: IdsIn, conn=Depends(get_conn)):
+    if not CFG["web"].get("allow_history_delete", False):
+        raise HTTPException(403, "Az adásnapló törlése le van tiltva (config: [web] allow_history_delete)")
+    with conn:
+        n = conn.executemany("DELETE FROM history WHERE id = ? AND ended_at IS NOT NULL",
+                             [(i,) for i in body.ids]).rowcount
+        bump_rev(conn)
+    return {"deleted": n}
+
+
+@app.delete("/api/history/{row_id}")
+def delete_history(row_id: int, conn=Depends(get_conn)):
+    if not CFG["web"].get("allow_history_delete", False):
+        raise HTTPException(403, "Az adásnapló törlése le van tiltva (config: [web] allow_history_delete)")
+    row = conn.execute("SELECT ended_at FROM history WHERE id = ?", (row_id,)).fetchone()
+    if not row:
+        raise HTTPException(404, "Nincs ilyen naplósor")
+    if row["ended_at"] is None:
+        raise HTTPException(409, "A most futó naplósor nem törölhető")
+    with conn:
+        conn.execute("DELETE FROM history WHERE id = ?", (row_id,))
+        bump_rev(conn)   # a nyitott böngészők frissítenek (az „Utoljára adva” is változhat)
+    return {"ok": True}
 
 
 @app.get("/api/fixed_slots")

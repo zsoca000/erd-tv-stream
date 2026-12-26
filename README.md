@@ -10,6 +10,7 @@ Részletes projektterv és aktuális állapot: [PROJECT.md](PROJECT.md)
   - `db.py` – az SQLite adatbázis táblái (`categories`, `videos`, `schedule`, `history`, `state`)
   - `library.py` – beolvasó: a `media/` mappa videóit felvezeti a `videos` táblába
   - `config.py` – a `config.toml` beolvasása
+  - `fill.py` – az üres műsoridő automatikus kitöltése a vonalzóig
   - `ctl.py` – parancssori vezérlő (Stop/Start/Off, menetrend, adásnapló) – teszteléshez, vészhelyzetre
   - `playout/` – a lejátszó („futószalag”):
     - `sources.py` – kicsomagolók: videófájl, visszaszámláló, várakozó kép (+ háttérzene)
@@ -83,11 +84,18 @@ Jelszó nélkül a weboldal nem indul el.
   tervben egész másodpercre lefelé kerekített hosszal szerepelnek, így az előző végére illesztett elem pontosan ott kezdődik.
   **Nagyítás** az idő tengelyén: `−` / `+` gomb vagy `Ctrl` + görgő (az egér alatti időpont a helyén marad); legnagyobb
   nagyításon 1 sor = 30 mp, sima görgővel lehet közlekedni.
-  Az **Adásnapló** gomb átvált arra, ami ténylegesen adásba ment (csak olvasható, korábbi hetekre is).
+  Az **Adásnapló** gomb átvált arra, ami ténylegesen adásba ment (korábbi hetekre is). A sorai kattintásra törölhetők
+  (a most futó kivételével), ha a `config.toml`-ban `[web] allow_history_delete = true` – ez tesztelésre való.
   Videó behúzása a bal oldali listából (oda kerül, ahová ejted; ha egy másik elemre ejted, annak a végére illeszkedik, ha a vége lógna bele a következőbe, annak az elejéig tolódik), visszaszámláló
   behúzása (a következő műsorig lévő rést pontosan kitölti, felirata a következő műsor kategóriájából),
   kattintásra részletek / törlés / felirat. A 8 percnél rövidebb elemek pontos helyükön vékony vonalként,
   olvasható címkével látszanak; az egymás után jövő rövid elemek (pl. reklámblokk) egy „N rövid elem”
   csomaggá vonódnak össze, amely egyben húzható, kattintásra pedig elemenként listázza (és törölhetővé teszi) őket. Felül: állapot, mi megy most, Stop / Start / Adás ki.
+- **Fill**: a mostantól a sárga szaggatott **vonalzóig** („eddig …”) tartó üres részeket tölti ki videókkal, a maradékot
+  visszaszámlálóval. A vonalzó a címkéjénél fogva húzható (a naptár bal vagy
+  jobb szélén tartva lapoz a hetek között), a Fill ablakában pontos időpont is beírható (legfeljebb 14 nap).
+  Semmi nem lóg túl a vonalzón. A betett elemekhez nem nyúl, a reklámokat kihagyja (`[fill]` a `config.toml`-ban).
+- **Csoportos törlés**: `Ctrl` + kattintás egyesével jelöl, `Shift` + kattintás a két elem közti összeset (hetek között is),
+  majd „Törlés” vagy `Delete`; `Esc` megszünteti. A tervben és az adásnaplóban is működik.
 - **Videótár** fül: cím, kategória, adásszám, Fill-engedély szerkesztése; kategóriák (név, szín, mappa) szerkesztése.
   Minden módosítás a központi adatbázisba kerül; a többi nyitott böngésző 2 mp-en belül frissül.

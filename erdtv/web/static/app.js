@@ -28,6 +28,7 @@ const pxPerSec = () => SLOT_PX / ZOOM_LEVELS[zoom].sec;
 let videos = [], categories = [], schedule = [];
 let hiddenCats = new Set();             // a bal oldali listában elrejtett kategóriák
 let rev = null, calendar;
+let plannedUntil = null;               // a vonalzó helye (Date); null vagy múlt → alapból mostantól 24 óra
 let mode = "on_air";                    // a lejátszó üzemmódja (az állapotlekérésből)
 let showLog = false;                    // false: terv (szerkeszthető) · true: adásnapló (mi ment ténylegesen)
 
@@ -407,7 +408,8 @@ function openBundle(p) {
   const rows = p.items.map((x) => {
     const xs = p.startOf(x), xe = p.endOf(x);
     const title = x.kind === "countdown" ? "⏱ " + (x.label || x.title || "Visszaszámláló") : x.title || "(törölt videó)";
-    const del = p.src === "schedule" ? `<button type="button" class="danger del-one" data-id="${x.id}">Törlés</button>` : "";
+    const running = p.src === "history" && !x.ended_at;
+    const del = running ? "" : `<button type="button" class="danger del-one" data-id="${x.id}">Törlés</button>`;
     return `<tr><td class="muted">${hhmmss(xs)}</td><td><span class="cat-dot" style="background:${itemColor(x)}"></span>${esc(title)}</td>` +
            `<td class="muted">${fmtDur((xe - xs) / 1000)}</td><td>${del}</td></tr>`;
   });
@@ -420,9 +422,9 @@ function openBundle(p) {
   $("#dlg-body").querySelectorAll(".del-one").forEach((btn) =>
     btn.addEventListener("click", async () => {
       const x = p.items.find((y) => String(y.id) === btn.dataset.id);
-      if (!confirmLive([p.startOf(x).getTime(), p.endOf(x).getTime()])) return;
+      if (p.src === "schedule" && !confirmLive([p.startOf(x).getTime(), p.endOf(x).getTime()])) return;
       try {
-        await api("DELETE", `/api/schedule/${btn.dataset.id}`);
+        await api("DELETE", `/api/${p.src}/${btn.dataset.id}`);
         dlg.close();
         calendar.refetchEvents();
       } catch (err) { toast(err.message); }
@@ -434,6 +436,8 @@ function openBundle(p) {
 function onClick(info) {
   const p = info.event.extendedProps;
   if (!p.type) return;
+  const k = info.jsEvent;   // Ctrl / Shift, vagy már van kijelölés → kijelölünk, nem nyitunk ablakot
+  if (k.ctrlKey || k.metaKey || k.shiftKey || selected.size) return select(p, k.shiftKey);
   if (p.type === "bundle") return openBundle(p);
   const i = p.item;
   const s = p.type === "schedule" ? itemStart(i) : info.event.start;
@@ -454,11 +458,13 @@ function onClick(info) {
     else if (e <= nowD) rows.push(`<p class="muted">Múltbeli tervelem – a módosítása az adást nem érinti (ami lement, az adásnaplóban marad).</p>`);
   }
   $("#dlg-body").innerHTML = rows.join("");
-  $("#dlg-delete").style.display = p.type === "schedule" ? "" : "none";
+  $("#dlg-delete").style.display = p.type === "schedule" || i.ended_at ? "" : "none"; // a futó naplósor nem törölhető
   $("#dlg-save").style.display = p.type === "schedule" && cd ? "" : "none";
   dlg.onclose = async () => {
     try {
-      if (dlg.returnValue === "delete") {
+      if (dlg.returnValue === "delete" && p.type === "history") {
+        await api("DELETE", `/api/history/${i.id}`);
+      } else if (dlg.returnValue === "delete") {
         if (!confirmLive([s.getTime(), e.getTime()])) return;
         await api("DELETE", `/api/schedule/${i.id}`);
       } else if (dlg.returnValue === "save") {
@@ -469,6 +475,17 @@ function onClick(info) {
   };
   dlg.returnValue = "";
   dlg.showModal();
+}
+
+/** A saját fejlécgombok. A feliratot csak így szabad cserélni: a DOM átírása után a FullCalendar megduplázná. */
+function toolbarButtons() {
+  return {
+    zoomOut: { text: "−", hint: "Kicsinyítés (Ctrl + görgő)", click: () => setZoom(zoom - 1) },
+    zoomIn: { text: "+", hint: "Nagyítás – rövid elemekhez (Ctrl + görgő)", click: () => setZoom(zoom + 1) },
+    fill: { text: "Fill", hint: "Az üres részek kitöltése mostantól a vonalzóig", click: openFill },
+    logToggle: { text: showLog ? "← Vissza a tervhez" : "Adásnapló",
+                 hint: "Váltás a terv és a ténylegesen leadott adás között", click: toggleLog },
+  };
 }
 
 calendar = new FullCalendar.Calendar($("#calendar"), {
@@ -487,12 +504,8 @@ calendar = new FullCalendar.Calendar($("#calendar"), {
   slotLabelFormat: { hour: "2-digit", minute: "2-digit", hour12: false },
   eventTimeFormat: { hour: "2-digit", minute: "2-digit", hour12: false },
   scrollTime: new Date(Date.now() - 3600e3).toTimeString().slice(0, 5) + ":00",
-  headerToolbar: { left: "prev,next today zoomOut,zoomIn", center: "title", right: "logToggle timeGridWeek,timeGridDay" },
-  customButtons: {
-    zoomOut: { text: "−", hint: "Kicsinyítés (Ctrl + görgő)", click: () => setZoom(zoom - 1) },
-    zoomIn: { text: "+", hint: "Nagyítás – rövid elemekhez (Ctrl + görgő)", click: () => setZoom(zoom + 1) },
-    logToggle: { text: "Adásnapló", hint: "Váltás a terv és a ténylegesen leadott adás között", click: toggleLog },
-  },
+  headerToolbar: { left: "prev,next today zoomOut,zoomIn", center: "title", right: "fill logToggle timeGridWeek,timeGridDay" },
+  customButtons: toolbarButtons(),
   editable: true,
   droppable: true,
   eventOverlap: true, // az átfedést a szerver ellenőrzi (az illesztés miatt kell ráejteni engedni)
@@ -502,6 +515,12 @@ calendar = new FullCalendar.Calendar($("#calendar"), {
   eventDrop: onMove,
   eventResize: onResize,
   eventClick: onClick,
+  eventDidMount: (info) => {
+    const p = info.event.extendedProps;
+    if (!p.type) return;
+    info.el.dataset.ids = (p.type === "bundle" ? p.items : [p.item]).map((x) => x.id).join(",");
+    markSelected(info.el);
+  },
 });
 calendar.render();
 
@@ -523,8 +542,177 @@ function drawNowLine() {
   line.style.top = `${(sec / ZOOM_LEVELS[zoom].sec) * lane.getBoundingClientRect().height}px`;
 }
 setInterval(drawNowLine, 1000);
-calendar.on("datesSet", () => setTimeout(drawNowLine, 0));
+calendar.on("datesSet", () => setTimeout(() => { drawNowLine(); drawRuler(); }, 0));
 drawNowLine();
+
+// ------------------------------------------------------------------ kijelölés és csoportos törlés
+// Egyszerre egy nézet elemei lehetnek kijelölve (terv VAGY adásnapló); nézetváltáskor ürül.
+const selected = new Map();             // id → {start, end} (ms)
+let anchor = null;                      // Shift + kattintás innen jelöl
+
+const rangeOf = (x) => showLog
+  ? { start: Date.parse(x.started_at), end: x.ended_at ? Date.parse(x.ended_at) : Date.now() }
+  : { start: itemStart(x).getTime(), end: itemEnd(x).getTime() };
+
+async function select(p, range) {
+  let items = p.type === "bundle" ? p.items : [p.item];
+  if (showLog) items = items.filter((x) => x.ended_at);   // a most futó naplósor nem törölhető
+  if (!items.length) return;
+  if (range && anchor !== null) {
+    const times = [anchor, ...items.map((x) => rangeOf(x).start)];
+    const lo = Math.min(...times), hi = Math.max(...times);
+    try {
+      const all = await api("GET", `/api/${showLog ? "history" : "schedule"}?start=${encodeURIComponent(new Date(lo).toISOString())}` +
+                                   `&end=${encodeURIComponent(new Date(hi + 1000).toISOString())}`);
+      for (const x of all) {
+        const r = rangeOf(x);
+        if (r.start >= lo && r.start <= hi && (!showLog || x.ended_at)) selected.set(x.id, r);
+      }
+    } catch (e) { return toast(e.message); }
+  } else {
+    const off = items.every((x) => selected.has(x.id));
+    for (const x of items) off ? selected.delete(x.id) : selected.set(x.id, rangeOf(x));
+    anchor = rangeOf(items[0]).start;
+  }
+  showSelection();
+}
+
+function markSelected(el) {
+  el.classList.toggle("ev-selected", el.dataset.ids.split(",").some((id) => selected.has(+id)));
+}
+
+function showSelection() {
+  calendar.el.querySelectorAll("[data-ids]").forEach(markSelected);
+  $("#sel-count").textContent = `${selected.size} elem kijelölve`;
+  $("#selbar").style.display = selected.size ? "flex" : "none";
+}
+
+function clearSelection() {
+  selected.clear();
+  anchor = null;
+  showSelection();
+}
+
+async function deleteSelected() {
+  if (!selected.size) return;
+  const src = showLog ? "history" : "schedule";
+  if (!confirm(`Törlöd a kijelölt ${selected.size} elemet ${showLog ? "az adásnaplóból" : "a tervből"}?`)) return;
+  if (!showLog && !confirmLive(...[...selected.values()].map((r) => [r.start, r.end]))) return;
+  try {
+    const r = await api("POST", `/api/${src}/delete`, { ids: [...selected.keys()] });
+    clearSelection();
+    calendar.refetchEvents();
+    toast(`${r.deleted} elem törölve`, true);
+  } catch (e) { toast(e.message); }
+}
+
+$("#sel-delete").addEventListener("click", deleteSelected);
+$("#sel-clear").addEventListener("click", clearSelection);
+document.addEventListener("keydown", (e) => {
+  if (!selected.size || document.querySelector("dialog[open]") || e.target.closest("input, select")) return;
+  if (e.key === "Escape") clearSelection();
+  if (e.key === "Delete") deleteSelected();
+});
+
+// ------------------------------------------------------------------ vonalzó („tervezett eddig”) és Fill
+function rulerTime() {
+  if (plannedUntil && plannedUntil > new Date()) return plannedUntil;
+  const d = new Date(Date.now() + 24 * 3600e3);
+  d.setMinutes(0, 0, 0);
+  return d;
+}
+
+const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+function drawRuler() {
+  const t = rulerTime();
+  const frame = calendar.el.querySelector(`.fc-timegrid-col[data-date="${dayKey(t)}"] .fc-timegrid-col-frame`);
+  let line = drawRuler.el;
+  if (!frame || showLog) { if (!drawRuler.dragging) line?.remove(); return; }
+  if (!line) {
+    line = drawRuler.el = document.createElement("div");
+    line.className = "ruler";
+    line.innerHTML = `<span class="ruler-tag" title="Húzd oda, ameddig a Fill töltsön (a naptár szélén tartva lapoz)"></span>`;
+    line.firstChild.addEventListener("pointerdown", dragRuler);
+  }
+  if (line.parentElement !== frame) frame.appendChild(line);
+  const lane = calendar.el.querySelector(".fc-timegrid-slot-lane");
+  const sec = t.getHours() * 3600 + t.getMinutes() * 60 + t.getSeconds();
+  line.style.top = `${(sec / ZOOM_LEVELS[zoom].sec) * lane.getBoundingClientRect().height}px`;
+  line.firstChild.textContent = `⇕ eddig ${hhmm(t)}`;
+}
+
+/** Húzás: az egér alatti nap és időpont lesz a vonalzó (a nézet szélén magától görget). */
+function dragRuler(down) {
+  down.preventDefault();
+  drawRuler.dragging = true;
+  const step = ZOOM_LEVELS[zoom].sec >= 900 ? 300 : 60;
+  let last = null, edgeSince = 0;
+  // A naptár szélén (bal: időoszlop, jobb: utolsó nap széle) tartva lapozunk: 0,7 mp-enként egy hét (nap nézetben egy nap).
+  const pager = setInterval(() => {
+    if (!last) return;
+    const cols = [...calendar.el.querySelectorAll(".fc-timegrid-col[data-date]")];
+    let dir = 0;
+    if (last.clientX < cols[0].getBoundingClientRect().left) dir = -1;
+    else if (last.clientX > cols.at(-1).getBoundingClientRect().right - 12) dir = 1;
+    const view = calendar.view;       // a múltba és a Fill 14 napos határán túlra nem lapozunk
+    if ((dir < 0 && view.activeStart <= new Date()) || (dir > 0 && view.activeEnd > new Date(Date.now() + 14 * 86400e3))) dir = 0;
+    if (!dir) { edgeSince = 0; return; }
+    edgeSince ||= performance.now();
+    if (performance.now() - edgeSince < 700) return;
+    edgeSince = 0;
+    const scroll = timeScroller().scrollTop;
+    dir > 0 ? calendar.next() : calendar.prev();
+    setTimeout(() => { timeScroller().scrollTop = scroll; if (drawRuler.dragging) move(last); }, 0);
+  }, 100);
+  const move = (e) => {
+    last = e;
+    const sc = timeScroller().getBoundingClientRect();
+    if (e.clientY > sc.bottom - 20) timeScroller().scrollTop += 15;
+    if (e.clientY < sc.top + 20) timeScroller().scrollTop -= 15;
+    const col = [...calendar.el.querySelectorAll(".fc-timegrid-col[data-date]")].find((c) => {
+      const r = c.getBoundingClientRect();
+      return r.left <= e.clientX && e.clientX < r.right;
+    });
+    if (!col) return;
+    const rowPx = calendar.el.querySelector(".fc-timegrid-slot-lane").getBoundingClientRect().height;
+    const top = col.querySelector(".fc-timegrid-col-frame").getBoundingClientRect().top;
+    const sec = Math.min(86400 - step, Math.max(0,
+      Math.round(((e.clientY - top) / rowPx) * ZOOM_LEVELS[zoom].sec / step) * step));
+    const d = new Date(col.dataset.date + "T00:00:00");
+    d.setSeconds(sec);
+    plannedUntil = d > new Date() ? d : null;
+    drawRuler();
+  };
+  const up = async () => {
+    window.removeEventListener("pointermove", move);
+    window.removeEventListener("pointerup", up);
+    clearInterval(pager);
+    try { await api("PUT", "/api/planned_until", { until: rulerTime().toISOString() }); } catch (e) { toast(e.message); }
+    drawRuler.dragging = false;
+  };
+  window.addEventListener("pointermove", move);
+  window.addEventListener("pointerup", up);
+}
+
+function openFill() {
+  if (showLog) return;
+  const dlg = $("#fill-dialog"), input = $("#fill-until"), t = rulerTime();
+  input.value = `${dayKey(t)}T${hhmm(t).padStart(5, "0")}`;
+  dlg.onclose = async () => {
+    if (dlg.returnValue !== "fill" || !input.value) return;
+    try {
+      const r = await api("POST", "/api/fill", { until: new Date(input.value).toISOString() });
+      plannedUntil = new Date(input.value);
+      calendar.refetchEvents();
+      drawRuler();
+      toast(`Fill: ${r.videos} videó, ${r.countdowns} visszaszámláló` +
+            (r.repeats ? ` (ebből ${r.repeats} korai ismétlés)` : ""), true);
+    } catch (e) { toast(e.message); }
+  };
+  dlg.returnValue = "";
+  dlg.showModal();
+}
 
 // ------------------------------------------------------------------ nagyítás az idő tengelyén
 const timeScroller = () => calendar.el.querySelector(".fc-timegrid-body")?.closest(".fc-scroller");
@@ -553,6 +741,7 @@ function setZoom(level, anchorY) {
     const want = (t / ZOOM_LEVELS[zoom].sec) * rowPx();          // az időpont helye az új nagyításon
     sc2.scrollTop += (bodyTop() + want) - (r.top + y);           // odagörgetjük az egér alá
     drawNowLine();
+    drawRuler();
   });
   updateZoomButtons();
 }
@@ -576,11 +765,14 @@ calendar.el.addEventListener("wheel", (e) => {
 }, { passive: false });
 
 function toggleLog() {
+  clearSelection();
   showLog = !showLog;
   calendar.setOption("editable", !showLog);
   calendar.setOption("droppable", !showLog);
   document.body.classList.toggle("log-view", showLog);
-  calendar.el.querySelector(".fc-logToggle-button").textContent = showLog ? "← Vissza a tervhez" : "Adásnapló";
+  calendar.setOption("customButtons", toolbarButtons());
+  updateZoomButtons();
+  drawRuler();
   calendar.refetchEvents();
 }
 
@@ -591,6 +783,7 @@ async function pollState() {
     const badge = $("#mode-badge");
     const labels = { on_air: "● ADÁS", standby: "◐ VÁRAKOZÓ KÉP", off: "○ KIKAPCSOLVA" };
     mode = st.mode;
+    if (!drawRuler.dragging) { plannedUntil = st.planned_until ? new Date(st.planned_until) : null; drawRuler(); }
     badge.className = "badge " + (st.engine_alive ? st.mode : "dead");
     badge.textContent = st.engine_alive ? labels[st.mode] : "⚠ A LEJÁTSZÓ NEM FUT";
     const np = st.now_playing || {};

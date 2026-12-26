@@ -42,6 +42,7 @@
         </div>
         <div id="side-list"></div>
         <p class="hint">Húzd a videót a naptárba: oda kerül, ahová ejted. Ha egy másik elemre ejted, annak a végére illeszkedik.</p>
+        <p class="hint">Több elem törlése: <b>Ctrl</b> + kattintás egyesével jelöl, <b>Shift</b> + kattintás a két elem közti összeset (hetek között is).</p>
       </aside>
       <div id="calendar"></div>
     </section>
@@ -88,6 +89,26 @@
       </div>
     </form>
   </dialog>
+
+  <!-- Fill: meddig töltsünk -->
+  <dialog id="fill-dialog">
+    <form method="dialog">
+      <h3>Fill – üres részek kitöltése</h3>
+      <label>Mostantól eddig<input id="fill-until" type="datetime-local"></label>
+      <p class="muted">A már betett elemek maradnak, reklám nem kerül be. Ha most nincs műsor, a kitöltés azonnal adásba is megy.</p>
+      <div class="dlg-actions">
+        <button value="fill" class="go">Kitöltés</button>
+        <button value="cancel">Mégse</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Csoportos törlés -->
+  <div id="selbar">
+    <b id="sel-count"></b>
+    <button id="sel-delete" class="danger" title="Delete billentyű">Törlés</button>
+    <button id="sel-clear" title="Esc billentyű">Mégse</button>
+  </div>
 
   <div id="toast"></div>
   <script src="/static/app.js"></script>
