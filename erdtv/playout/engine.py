@@ -87,7 +87,7 @@ class Engine:
     def refresh_items(self, t: float) -> None:
         """A t körüli menetrend betöltése (−24 órától +1 óráig)."""
         rows = self.conn.execute(
-            "SELECT s.*, v.title AS video_title, v.path AS video_path, v.missing AS video_missing, c.name AS category "
+            "SELECT s.*, v.title AS video_title, v.path AS video_path, v.missing AS video_missing, v.burned_in, c.name AS category "
             "FROM schedule s LEFT JOIN videos v ON v.id = s.video_id "
             "LEFT JOIN categories c ON c.id = v.category_id "
             "WHERE s.start_at >= ? AND s.start_at <= ? ORDER BY s.start_at",
@@ -135,7 +135,7 @@ class Engine:
             log.error("Hiányzó fájl: %s", title)
             return None, title
         log.info("Kicsomagoló indul: %s (%.1f mp-től)", title, max(0.0, offset))
-        overlays = overlay.for_item(self.cfg, item["category"], item["start"])
+        overlays = [] if item["burned_in"] else overlay.for_item(self.cfg, item["category"], item["start"])
         return FileSource(path, offset, title, overlays), title
 
     def preroll(self, t: float) -> None:

@@ -38,6 +38,14 @@ class ScheduleTest(unittest.TestCase):
         self.assertEqual([r["id"] for r in rows(self.conn)], ids[2:])
 
 
+class VideoTest(unittest.TestCase):
+    def test_burned_in_flag_can_be_toggled(self):
+        conn = make_db(("a", 10, "Pertu"))
+        self.assertFalse(app.list_videos(conn)[0]["burned_in"])   # új videóra kerül felirat
+        app.patch_video(app.list_videos(conn)[0]["id"], app.VideoPatch(burned_in=True), conn)
+        self.assertTrue(app.list_videos(conn)[0]["burned_in"])
+
+
 class HistoryTest(unittest.TestCase):
     def setUp(self):
         self.conn = make_db()

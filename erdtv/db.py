@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS videos (
     episode       INTEGER,                      -- Erdővidék TV adásszám, pl. 497 (a "497 musor" mappából); NULL = nincs
     duration_sec  REAL    NOT NULL,
     fill_allowed  INTEGER NOT NULL DEFAULT 1,   -- 1 = a Fill használhatja
+    burned_in     INTEGER NOT NULL DEFAULT 0,   -- 1 = a logó / ISMÉTLÉS már a képbe van égetve (nincs overlay)
     missing       INTEGER NOT NULL DEFAULT 0,   -- 1 = a fájl eltűnt a mappából
     size_bytes    INTEGER NOT NULL,             -- méret + módosítási idő: ebből látjuk,
     mtime         REAL    NOT NULL,             --   ha a fájlt kicserélték (újra kell mérni)
@@ -146,6 +147,11 @@ def _migrate(conn: sqlite3.Connection) -> None:
             for row in conn.execute("SELECT id, folder FROM videos WHERE category_id IS NULL").fetchall():
                 conn.execute("UPDATE videos SET category_id = ? WHERE id = ?",
                              (default_category(conn, row["folder"]), row["id"]))
+    with conn:
+        conn.execute("BEGIN IMMEDIATE")   # egyszerre induló szolgáltatásoknál csak az egyik végzi el
+        if "burned_in" not in {row["name"] for row in conn.execute("PRAGMA table_info(videos)")}:
+            conn.execute("ALTER TABLE videos ADD COLUMN burned_in INTEGER NOT NULL DEFAULT 0")
+            conn.execute("UPDATE videos SET burned_in = 1")   # a meglévő anyagokban benne van a felirat
 
 
 def episode_from_path(path: str) -> int | None:

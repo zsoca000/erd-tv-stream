@@ -78,6 +78,7 @@ function renderLibrary() {
         <td><input type="number" data-f="episode" min="0" value="${v.episode ?? ""}"></td>
         <td>${fmtDur(v.duration_sec)}</td>
         <td><input type="checkbox" data-f="fill_allowed" ${v.fill_allowed ? "checked" : ""}></td>
+        <td><input type="checkbox" data-f="burned_in" ${v.burned_in ? "checked" : ""}></td>
         <td class="muted">${fmtDate(v.last_aired)}</td>
         <td class="path" title="${esc(v.path)}">${v.missing ? "⚠ HIÁNYZIK · " : ""}${esc(v.path)}</td>
       </tr>`)
@@ -91,7 +92,7 @@ $("#lib-table").addEventListener("change", async (e) => {
   if (!f) return;
   const tr = el.closest("tr"), id = +tr.dataset.id;
   let value;
-  if (f === "fill_allowed") value = el.checked;
+  if (f === "fill_allowed" || f === "burned_in") value = el.checked;
   else if (f === "category_id") value = el.value ? +el.value : null;
   else if (f === "episode") value = el.value === "" ? null : +el.value;
   else value = el.value;

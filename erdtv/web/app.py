@@ -10,7 +10,7 @@ API röviden (minden válasz JSON):
     GET    /api/state                   mi megy most, üzemmód, motor él-e, következő elem
     POST   /api/mode                    {"mode": "on_air" | "standby" | "off"}
     GET    /api/videos                  videótár (+ kategória, utoljára adva)
-    PATCH  /api/videos/{id}             {"title", "category_id", "episode", "fill_allowed"}
+    PATCH  /api/videos/{id}             {"title", "category_id", "episode", "fill_allowed", "burned_in"}
     GET/POST/PATCH/DELETE /api/categories[/{id}]
     GET    /api/schedule?start=&end=    tervezett elemek az időszakban
     POST   /api/schedule                új elem (videó vagy visszaszámláló)
@@ -178,7 +178,7 @@ def list_videos(conn=Depends(get_conn)):
     ).fetchall()
     return [
         {k: r[k] for k in ("id", "path", "title", "folder", "category_id", "category", "color", "episode",
-                           "duration_sec", "fill_allowed", "missing", "added_at", "last_aired")}
+                           "duration_sec", "fill_allowed", "burned_in", "missing", "added_at", "last_aired")}
         for r in rows
     ]
 
@@ -188,6 +188,7 @@ class VideoPatch(BaseModel):
     category_id: int | None = None
     episode: int | None = None
     fill_allowed: bool | None = None
+    burned_in: bool | None = None
 
 
 @app.patch("/api/videos/{video_id}")
