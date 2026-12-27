@@ -101,9 +101,11 @@ def add(conn: sqlite3.Connection, start: datetime, video_id: int | None = None,
             ).fetchone()
             label = countdown_label(nxt[0] if nxt else None)
     else:
-        video = conn.execute("SELECT duration_sec FROM videos WHERE id = ?", (video_id,)).fetchone()
+        video = conn.execute("SELECT duration_sec, missing FROM videos WHERE id = ?", (video_id,)).fetchone()
         if not video:
             raise LookupError("Nincs ilyen videó")
+        if video["missing"]:
+            raise ValueError("A videó fájlja hiányzik, nem tervezhető be")
         kind, duration = "manual", duration or video_seconds(video["duration_sec"])
     check_free(conn, start, duration)
     item_id = insert(conn, start, duration, video_id, kind, label.strip())

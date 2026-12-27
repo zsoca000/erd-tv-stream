@@ -25,6 +25,7 @@ function renderSidebar() {
   );
   const q = $("#side-search").value.trim().toLowerCase();
   const list = videos.filter((v) => {
+    if (v.missing) return false;   // archivált / eltűnt fájl nem tervezhető (a Videótár fülön látszik)
     if (hiddenCats.has(String(v.category_id ?? "none"))) return false;
     return !q || `${v.title} ${v.path} ${v.episode ?? ""}`.toLowerCase().includes(q);
   });

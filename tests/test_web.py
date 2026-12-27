@@ -19,6 +19,12 @@ class ScheduleTest(unittest.TestCase):
         self.assertEqual(self.add(0, video_id=self.video)["duration_sec"], 100)
         self.add(100, video_id=self.video)   # pontosan illeszkedik
 
+    def test_missing_video_cannot_be_scheduled(self):
+        self.conn.execute("UPDATE videos SET missing = 1")
+        with self.assertRaises(HTTPException) as ctx:
+            self.add(0, video_id=self.video)
+        self.assertEqual(ctx.exception.status_code, 400)
+
     def test_overlap_is_refused(self):
         self.add(0, video_id=self.video)
         with self.assertRaises(HTTPException) as ctx:

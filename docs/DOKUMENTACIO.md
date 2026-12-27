@@ -246,6 +246,8 @@ Szabályok:
 
 ## 8. Videótár
 
+Ha egy fájl eltűnik a mappából (pl. archiválás), a videó „hiányzó” lesz: a Videótár fülön és az adásnaplóban megmarad, de a bal oldali listában nem látszik, nem tervezhető be, és a Fill sem használja. Ha a fájl visszakerül, újra elérhető.
+
 Videót a `media/` mappába kell másolni, a beolvasó felveszi.
 
 | Adat | Honnan jön |
