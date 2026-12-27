@@ -11,6 +11,7 @@ API röviden (minden válasz JSON):
     POST   /api/mode                    {"mode": "on_air" | "standby" | "off"}
     GET    /api/videos                  videótár (+ kategória, utoljára adva)
     PATCH  /api/videos/{id}             {"title", "category_id", "episode", "fill_allowed", "burned_in"}
+    POST   /api/videos/flags            {"ids", "fill_allowed" | "burned_in"}  több videó egyszerre
     GET/POST/PATCH/DELETE /api/categories[/{id}]
     GET    /api/schedule?start=&end=    tervezett elemek az időszakban
     POST   /api/schedule                új elem (videó vagy visszaszámláló)
@@ -205,6 +206,24 @@ def patch_video(video_id: int, body: VideoPatch, conn=Depends(get_conn)):
     if not n:
         raise HTTPException(404, "Nincs ilyen videó")
     return {"ok": True}
+
+
+class VideoFlags(BaseModel):
+    ids: list[int]
+    fill_allowed: bool | None = None
+    burned_in: bool | None = None
+
+
+@app.post("/api/videos/flags")
+def set_video_flags(body: VideoFlags, conn=Depends(get_conn)):
+    fields = body.model_dump(exclude={"ids"}, exclude_none=True)
+    if not fields:
+        return {"updated": 0}
+    sets = ", ".join(f"{k} = ?" for k in fields)
+    with conn:   # egy tranzakció: vagy mind átáll, vagy egyik sem
+        n = conn.executemany(f"UPDATE videos SET {sets} WHERE id = ?",
+                             [(*fields.values(), i) for i in body.ids]).rowcount
+    return {"updated": n}
 
 
 # ------------------------------------------------------------------ kategóriák

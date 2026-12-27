@@ -59,16 +59,31 @@ function categoryOptions(selected) {
     categories.map((c) => `<option value="${c.id}" ${c.id === selected ? "selected" : ""}>${esc(c.name)}</option>`).join("");
 }
 
+function filteredVideos() {
+  const cat = $("#lib-cat").value, q = $("#lib-search").value.trim().toLowerCase();
+  return videos.filter((v) => {
+    if (cat === "none" ? v.category_id !== null : cat && String(v.category_id) !== cat) return false;
+    return !q || `${v.title} ${v.path} ${v.episode ?? ""}`.toLowerCase().includes(q);
+  });
+}
+
+// fejléc-pipák: be, ha minden látható sor be van pipálva; félig, ha csak egy részük
+function syncHeaderChecks() {
+  const list = filteredVideos();
+  document.querySelectorAll("#lib-table th input[data-all]").forEach((box) => {
+    const on = list.filter((v) => v[box.dataset.all]).length;
+    box.checked = list.length > 0 && on === list.length;
+    box.indeterminate = on > 0 && on < list.length;
+    box.disabled = list.length === 0;
+  });
+}
+
 function renderLibrary() {
   const sel = $("#lib-cat"), cur = sel.value;
   sel.innerHTML = `<option value="">Minden kategória</option><option value="none">Besorolatlan</option>` +
     categories.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
   sel.value = cur;
-  const q = $("#lib-search").value.trim().toLowerCase();
-  const list = videos.filter((v) => {
-    if (sel.value === "none" ? v.category_id !== null : sel.value && String(v.category_id) !== sel.value) return false;
-    return !q || `${v.title} ${v.path} ${v.episode ?? ""}`.toLowerCase().includes(q);
-  });
+  const list = filteredVideos();
   $("#lib-count").textContent = `${list.length} / ${videos.length} videó`;
   $("#lib-table tbody").innerHTML = list
     .map((v) => `
@@ -83,12 +98,14 @@ function renderLibrary() {
         <td class="path" title="${esc(v.path)}">${v.missing ? "⚠ HIÁNYZIK · " : ""}${esc(v.path)}</td>
       </tr>`)
     .join("");
+  syncHeaderChecks();
 }
 $("#lib-search").addEventListener("input", renderLibrary);
 $("#lib-cat").addEventListener("change", renderLibrary);
 
 $("#lib-table").addEventListener("change", async (e) => {
   const el = e.target, f = el.dataset.f;
+  if (el.dataset.all) return setAllVisible(el.dataset.all, el.checked);
   if (!f) return;
   const tr = el.closest("tr"), id = +tr.dataset.id;
   let value;
@@ -106,11 +123,24 @@ $("#lib-table").addEventListener("change", async (e) => {
       v.category = c ? c.name : null;
       tr.querySelector(".cat-dot").style.background = v.color || "#607d8b";
     }
+    syncHeaderChecks();
     tr.classList.remove("saved"); void tr.offsetWidth; tr.classList.add("saved");
     renderSidebar();
     calendar.refetchEvents();
   } catch (err) { toast(err.message); }
 });
+
+async function setAllVisible(flag, value) {
+  const list = filteredVideos().filter((v) => !!v[flag] !== value);
+  const name = flag === "fill_allowed" ? "Fill" : "Logo (ráégetve)";
+  if (list.length && confirm(`${name}: ${value ? "bepipálod" : "kiveszed a pipát"} a szűrt lista ${list.length} videóján?`)) {
+    try {
+      await api("POST", "/api/videos/flags", { ids: list.map((v) => v.id), [flag]: value });
+      list.forEach((v) => (v[flag] = value));
+    } catch (err) { toast(err.message); }
+  }
+  renderLibrary();   // mégse / hiba esetén a fejléc-pipa is visszaáll
+}
 
 function renderCategories() {
   $("#cat-table tbody").innerHTML = categories

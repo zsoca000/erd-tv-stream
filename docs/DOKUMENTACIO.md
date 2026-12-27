@@ -206,7 +206,7 @@ Környezeti változók: `ERDTV_CONFIG` (másik beállítófájl, lásd [12. feje
 
 ### Sarokfeliratok (`[overlay]`)
 
-Az ERD TV logó (`assets/logo.png`) és az „ISMÉTLÉS” felirat (`assets/ismetles.png`) a videókra kerül, a `config.toml` `[overlay]` részében megadott sarokba (üres érték = kikapcsolva). Az „ISMÉTLÉS” nem látszik azon az elemen, amely `[[fixed_slot]]` sávban (vagy legfeljebb 10 perccel előtte) kezdődik. A `exclude_categories` kategóriáira (reklám) egyik sem kerül. Ha a két felirat ugyanabba a sarokba kerül, fedik egymást. Ha egy videóba a logó és az „ISMÉTLÉS” már bele van égetve, a Videótárban a **Ráégetett felirat** pipával egyik sem kerül rá még egyszer (a következő indításától érvényes). Az új videók pipa nélkül kerülnek be; a funkció bevezetésekor meglévők pipát kaptak.
+Az ERD TV logó (`assets/logo.png`) és az „ISMÉTLÉS” felirat (`assets/ismetles.png`) a videókra kerül, a `config.toml` `[overlay]` részében megadott sarokba (üres érték = kikapcsolva). Az „ISMÉTLÉS” nem látszik azon az elemen, amely `[[fixed_slot]]` sávban (vagy legfeljebb 10 perccel előtte) kezdődik. A `exclude_categories` kategóriáira (reklám) egyik sem kerül. Ha a két felirat ugyanabba a sarokba kerül, fedik egymást. Ha egy videóba a logó és az „ISMÉTLÉS” már bele van égetve, a Videótárban a **Logo** pipával egyik sem kerül rá még egyszer (a következő indításától érvényes). Az új videók pipa nélkül kerülnek be; a funkció bevezetésekor meglévők pipát kaptak.
 
 ## 7. A webes felület
 
@@ -242,7 +242,7 @@ Szabályok:
 
 **Fill.** A „most” és a vonalzó közti üres részeket tölti ki. A meglévő elemekhez nem nyúl, a vonalzón semmi nem lóg túl. Mindig a legrégebben adott videót választja; kevés anyagnál ismétel, nem hagy lyukat. Ahova nem fér videó, oda visszaszámláló kerül.
 
-**Videótár fül.** Cím, kategória, adásszám, Fill-engedély, ráégetett felirat szerkesztése. Jobbra a kategóriák: név, szín, mappa.
+**Videótár fül.** Cím, kategória, adásszám, Fill-engedély, „Logo” (ráégetett felirat) szerkesztése. A két oszlop fejlécében lévő pipa a szűrt lista összes videóját egyszerre állítja (megerősítés után). Jobbra a kategóriák: név, szín, mappa.
 
 ## 8. Videótár
 

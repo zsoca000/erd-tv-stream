@@ -45,6 +45,13 @@ class VideoTest(unittest.TestCase):
         app.patch_video(app.list_videos(conn)[0]["id"], app.VideoPatch(burned_in=True), conn)
         self.assertTrue(app.list_videos(conn)[0]["burned_in"])
 
+    def test_bulk_flags_change_only_the_listed_videos(self):
+        conn = make_db(("a", 10, "Pertu"), ("b", 10, "Pertu"))
+        first = app.list_videos(conn)[0]["id"]
+        result = app.set_video_flags(app.VideoFlags(ids=[first], burned_in=True), conn)
+        self.assertEqual(result, {"updated": 1})
+        self.assertEqual([(v["burned_in"], v["fill_allowed"]) for v in app.list_videos(conn)], [(1, 1), (0, 1)])
+
 
 class HistoryTest(unittest.TestCase):
     def setUp(self):

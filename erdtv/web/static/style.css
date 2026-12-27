@@ -195,3 +195,4 @@ body.log-view .fc .fc-fill-button { display: none; }
 /* saját „most” vonal: másodpercenként mozog */
 .now-line { position: absolute; left: 0; right: 0; height: 0; border-top: 2px solid #ff3b30; z-index: 8; pointer-events: none; }
 .now-line::before { content: ""; position: absolute; left: -5px; top: -6px; width: 10px; height: 10px; border-radius: 50%; background: #ff3b30; }
+#lib-table th label { white-space: nowrap; cursor: pointer; }
