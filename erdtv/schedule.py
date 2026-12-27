@@ -30,6 +30,21 @@ def countdown_label(next_category: str | None) -> str:
     return "Következik: " + (next_category if next_category in ("Pertu", "Brassai") else "Erdővidék TV")
 
 
+def in_fixed_slot(slots: list[dict], start_ts: float, early_sec: int = 600) -> bool:
+    """A start_ts-kor kezdődő elem fix műsorsávba esik-e (helyi idő; a sáv előtt max. 10 perccel is számít)."""
+    start = datetime.fromtimestamp(start_ts).astimezone()
+    for slot in slots:
+        hour, minute = map(int, slot["start"].split(":"))
+        for back in (-1, 0, 1):   # éjfélen átnyúló sáv / éjfél előtti korai kezdés
+            day = start.date() - timedelta(days=back)
+            if day.isoweekday() != slot["weekday"]:
+                continue
+            begin = datetime(day.year, day.month, day.day, hour, minute).astimezone()
+            if -early_sec <= (start - begin).total_seconds() < slot["duration_min"] * 60:
+                return True
+    return False
+
+
 def bump_rev(conn: sqlite3.Connection) -> None:
     """A menetrend „verziója”: minden módosításnál nő, így a nyitott böngészők tudják, hogy frissítsenek."""
     db.set_state(conn, "schedule_rev", str(int(db.get_state(conn, "schedule_rev", "0") or 0) + 1))

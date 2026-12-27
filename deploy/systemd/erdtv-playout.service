@@ -1,0 +1,24 @@
+# ERD TV lejátszó: ez adja az adást (ffmpeg + tsp), ezért elsőbbséget kap.
+[Unit]
+Description=ERD TV playout (adás)
+Wants=network-online.target
+After=network-online.target time-sync.target
+# sose adja fel az újraindítást
+StartLimitIntervalSec=0
+
+[Service]
+User=zsoltika0192
+WorkingDirectory=/home/zsoltika0192/projects/erd-tv-stream
+ExecStart=/home/zsoltika0192/projects/erd-tv-stream/.venv/bin/python -m erdtv.playout.engine
+Restart=always
+RestartSec=2
+# leállításkor csak a lejátszó kap SIGTERM-et, az ffmpeg / tsp folyamatokat ő zárja le
+KillMode=mixed
+TimeoutStopSec=15
+# a gyerekfolyamatok (ffmpeg, tsp) is öröklik
+Nice=-5
+CPUWeight=500
+IOWeight=500
+
+[Install]
+WantedBy=multi-user.target

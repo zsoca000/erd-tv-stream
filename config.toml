@@ -8,6 +8,7 @@
 media_dir = "media"
 database  = "data/erdtv.db"  # az SQLite adatbázis fájl (a projekt alatt, gitből kizárva)
 logo      = "assets/logo.png"
+repeat_logo = "assets/ismetles.png"   # „ISMÉTLÉS” felirat
 
 [library]
 scan_interval_sec = 60       # milyen gyakran nézze át a media/ mappát
@@ -27,6 +28,17 @@ service_provider = "ERD TV"
 title   = "Technikai szünet"
 contact = ""                         # pl. "Tel.: 0700 000 000 · erdtv@example.ro" (üres = nem látszik)
 music   = "assets/standby_music.mp3" # háttérzene (üres = csend); ez szól a visszaszámláló alatt is
+
+[overlay]
+# Sarokfeliratok a videókon. Sarok: "top-left" | "top-right" | "bottom-left" | "bottom-right" | "" = kikapcsolva
+# Az „ISMÉTLÉS” a fix műsorsávokon ([[fixed_slot]]) kívül látszik. Méretek a 1024×576-os képen, pixelben.
+logo_corner   = "bottom-left"
+logo_width    = 90
+repeat_corner = "top-left"
+repeat_width  = 90
+margin_x      = 45
+margin_y      = 25
+exclude_categories = ["Reklám"]   # ezekre egyik sem kerül
 
 [countdown]
 default_label = "Következik: Erdővidék TV" # ha a visszaszámláló blokknak nincs saját felirata

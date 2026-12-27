@@ -1,0 +1,16 @@
+# ERD TV videótár-figyelő: alacsony prioritás, hogy ne zavarja az adást
+[Unit]
+Description=ERD TV videótár beolvasó
+
+[Service]
+User=zsoltika0192
+WorkingDirectory=/home/zsoltika0192/projects/erd-tv-stream
+ExecStart=/home/zsoltika0192/projects/erd-tv-stream/.venv/bin/python -m erdtv.library --watch
+Restart=on-failure
+RestartSec=10
+Nice=10
+CPUWeight=20
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target

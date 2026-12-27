@@ -85,6 +85,10 @@ class Source:
     def next_frame(self) -> tuple[bytes, bytes] | None:
         raise NotImplementedError
 
+    def skip(self) -> bool:
+        """Egy lekésett kocka eldobása (utolérés). False, ha most nem lehet."""
+        return False
+
     def close(self) -> None:
         pass
 
@@ -209,6 +213,17 @@ class _FfmpegSource(Source):
             audio = self._extra_audio()
         return video, audio
 
+    def skip(self) -> bool:
+        # Csak ha a kocka után is marad kép, és a képhez a hang is megvan: így nem csúsznak szét.
+        if not self.ready or self.video_q.qsize() < 2:
+            return False
+        if self.has_audio and self.audio_q.qsize() < 2 and not self.audio_done:
+            return False
+        self.video_q.get_nowait()
+        if self.has_audio and not self.audio_q.empty():
+            self.audio_q.get_nowait()
+        return True
+
     def close(self) -> None:
         self.closed = True
         if self.proc and self.proc.poll() is None:
@@ -223,10 +238,13 @@ class _FfmpegSource(Source):
 
 
 class FileSource(_FfmpegSource):
-    """Egy videófájl a megadott pozíciótól (offset_sec), házi formátumra alakítva."""
+    """Egy videófájl a megadott pozíciótól (offset_sec), házi formátumra alakítva.
 
-    def __init__(self, path: Path, offset_sec: float, title: str):
-        self.path, self.offset = path, max(0.0, offset_sec)
+    overlays: sarokfeliratok, (kép, szélesség, magasság, x, y) – lásd overlay.py
+    """
+
+    def __init__(self, path: Path, offset_sec: float, title: str, overlays: list[tuple] = ()):
+        self.path, self.offset, self.overlays = path, max(0.0, offset_sec), overlays
         super().__init__(title)
 
     def _build(self):
@@ -239,9 +257,17 @@ class FileSource(_FfmpegSource):
         cmd = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error"]
         if self.offset > 0:
             cmd += ["-ss", f"{self.offset:.3f}"]
+        cmd += ["-i", str(self.path)]
+        if self.overlays:
+            graph, last = f"[0:v:0]{FILE_VIDEO_FILTER}[v0]", "v0"
+            for i, (image, w, h, x, y) in enumerate(self.overlays, 1):
+                graph += (f";movie='{_escape_path(image)}',scale={w}:{h}:flags=lanczos[o{i}];"
+                          f"[{last}][o{i}]overlay={x}:{y},format=yuv420p[v{i}]")
+                last = f"v{i}"
+            cmd += ["-filter_complex", graph, "-map", f"[{last}]"]
+        else:
+            cmd += ["-map", "0:v:0", "-vf", FILE_VIDEO_FILTER]
         cmd += [
-            "-i", str(self.path),
-            "-map", "0:v:0", "-vf", FILE_VIDEO_FILTER,
             "-f", "rawvideo", "-pix_fmt", "yuv420p", "pipe:1",
         ]
         if has_audio:

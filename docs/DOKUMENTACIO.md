@@ -122,7 +122,37 @@ Három terminálban:
 
 Leállítás: `Ctrl+C`. A weboldal: `http://<a gép címe>:8080` (LAN IP-n vagy Tailscale néven).
 
-A lejátszó újraindítás után a falióra szerinti helyről folytatja a műsort. A rendszerindításkor automatikus indulás még nincs kész ([14. fejezet](#14-ami-még-nincs-kész)).
+A lejátszó újraindítás után a falióra szerinti helyről folytatja a műsort. 
+### Automatikus indulás (systemd)
+
+A `deploy/systemd/` mappában három unit fájl van (`erdtv-playout`, `erdtv-web`, `erdtv-library`): a gép indulásakor, bejelentkezés nélkül futnak. A felhasználónév és a projekt útvonala beléjük van írva; másik gépen ezeket át kell írni.
+
+Telepítés (a projekt mappájából):
+
+```bash
+sudo cp deploy/systemd/erdtv-*.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now erdtv-playout erdtv-web erdtv-library
+```
+
+A szolgáltatások mellett ne indítsd el kézzel is ugyanezeket (két lejátszó egyszerre adna).
+
+- Állapot: `systemctl status 'erdtv-*'`
+- Napló: `journalctl -u erdtv-playout -f`
+- Kód vagy beállítás módosítása után: `sudo systemctl restart 'erdtv-*'`
+- Unit fájl módosítása után a telepítő parancs újra, majd a fenti újraindítás.
+
+### Bekapcsolás áramkimaradás után
+
+A gép BIOS-ában (ASRock B85M-HDS) a *Restore on AC/Power Loss* beállítás gondoskodik róla, hogy az áram visszatérésekor magától bekapcsoljon.
+
+### Tűzfal, alvó mód, óra
+
+```bash
+sudo bash deploy/ufw-setup.sh
+```
+
+A szkript bekapcsolja az `ufw`-t: Tailscale-ről minden elérhető, LAN-ról csak az SSH (22) és a web (8080), a DIGI-porton (`enp2s0`) nincs engedő szabály (csak az `ufw` alapkivételei jutnak át, pl. ping és mDNS). A kimenő forgalmat nem korlátozza. Letiltja az alvó módot is. A LAN-kártya neve a szkriptben van (másik kártyánál: `sudo LAN_IF=<név> bash deploy/ufw-setup.sh`).
+
+Az óraszinkront a `systemd-timesyncd` végzi; ellenőrzés: `timedatectl` (`System clock synchronized: yes`).
 
 ## 6. Beállítások
 
@@ -173,6 +203,10 @@ Környezeti változók: `ERDTV_CONFIG` (másik beállítófájl, lásd [12. feje
 | Fill legfeljebb 14 napra előre | `erdtv/fill.py` |
 | Nagyítási fokozatok | `erdtv/web/static/core.js` |
 | Induló kategóriák | `erdtv/db.py` |
+
+### Sarokfeliratok (`[overlay]`)
+
+Az ERD TV logó (`assets/logo.png`) és az „ISMÉTLÉS” felirat (`assets/ismetles.png`) a videókra kerül, a `config.toml` `[overlay]` részében megadott sarokba (üres érték = kikapcsolva). Az „ISMÉTLÉS” nem látszik azon az elemen, amely `[[fixed_slot]]` sávban (vagy legfeljebb 10 perccel előtte) kezdődik. A `exclude_categories` kategóriáira (reklám) egyik sem kerül. Ha a két felirat ugyanabba a sarokba kerül, fedik egymást. Az eleve a videóba égetett logó vagy felirat a fájlban marad.
 
 ## 7. A webes felület
 
@@ -360,7 +394,7 @@ Elvárt: 1316 bájtos csomagok, kb. 4,000 Mbps, medián csomagköz kb. 2,63 ms.
 
 ## 14. Ami még nincs kész
 
-- Automatikus indulás (`systemd`), tűzfal (`ufw`), időszinkron ellenőrzése, 24 órás tartós teszt.
-- Hosszú videó közepén indulva a lejátszó kb. 1,5–2 mp-ig nem ad új képet.
+- 24 órás tartós teszt.
+- Videó közepén indulva a lejátszó kb. 0,5–1,5 mp-ig nem ad új képet (utána utoléri a tervet).
 - A forrás BT.709 színterű, a kimenet SD: színátalakítás nincs.
 - Ötletek: reklámok ütemezése, automatikus műsorajánló, logó-overlay, adásnapló-export (részletek: [PROJECT.md](../PROJECT.md)).

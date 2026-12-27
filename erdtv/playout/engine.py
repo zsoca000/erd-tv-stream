@@ -10,6 +10,7 @@ Működés röviden (másodpercenként 25-ször):
     3. Ha a kulcs más, mint eddig: forrásváltás (+ adásnapló sor)
     4. A forrásból egy kocka a szalagra. Ha épp nincs kész kocka: pótkocka
        (az utolsó kép ismétlése, vagy a várakozó kép), így a szalag sosem áll meg.
+       A késve érkező forrás a lekésett kockákat átugorja, így nem marad a terv mögött.
 A következő műsor kicsomagolóját 3 mp-cel előre elindítjuk („előtöltés”), így a váltás pontos.
 """
 
@@ -21,6 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from erdtv import config, db, schedule
+from erdtv.playout import overlay
 from erdtv.playout.encoder import Pipeline
 from erdtv.playout.format import FPS, SILENCE
 from erdtv.playout.sources import (
@@ -32,6 +34,7 @@ log = logging.getLogger("engine")
 LEAD_SEC = 1.0        # ennyivel a falióra előtt jár a gyártás (puffer a kimenetben)
 PREROLL_SEC = 3.0     # a következő műsor kicsomagolója ennyivel előbb indul
 STALL_LIMIT = 5 * FPS # 5 mp kocka nélkül → a forrás hibás, átváltunk várakozó képre
+START_LIMIT = 60 * FPS  # az első kockára tovább várunk (pl. bootkor lassú a lemez)
 RESYNC_SEC = 2.0      # ekkora csúszásnál újraigazítjuk a műsor óráját
 
 
@@ -49,7 +52,9 @@ class Slot:
     def __init__(self, key: tuple, source: Source, title: str, ends_at: float | None, history_id: int):
         self.key, self.source, self.title = key, source, title
         self.ends_at, self.history_id = ends_at, history_id
-        self.stall = 0
+        self.stall = 0       # egymás utáni kocka nélküli ütemek (hibás forrás felismerése)
+        self.behind = 0      # ennyi kockával jár a forrás a terv mögött
+        self.started = False  # adott-e már kockát
         self.failed = False
 
 
@@ -82,8 +87,9 @@ class Engine:
     def refresh_items(self, t: float) -> None:
         """A t körüli menetrend betöltése (−24 órától +1 óráig)."""
         rows = self.conn.execute(
-            "SELECT s.*, v.title AS video_title, v.path AS video_path, v.missing AS video_missing "
+            "SELECT s.*, v.title AS video_title, v.path AS video_path, v.missing AS video_missing, c.name AS category "
             "FROM schedule s LEFT JOIN videos v ON v.id = s.video_id "
+            "LEFT JOIN categories c ON c.id = v.category_id "
             "WHERE s.start_at >= ? AND s.start_at <= ? ORDER BY s.start_at",
             (iso(t - 86400), iso(t + 3600)),
         ).fetchall()
@@ -129,7 +135,8 @@ class Engine:
             log.error("Hiányzó fájl: %s", title)
             return None, title
         log.info("Kicsomagoló indul: %s (%.1f mp-től)", title, max(0.0, offset))
-        return FileSource(path, offset, title), title
+        overlays = overlay.for_item(self.cfg, item["category"], item["start"])
+        return FileSource(path, offset, title, overlays), title
 
     def preroll(self, t: float) -> None:
         """A következő 3 mp-ben induló műsor kicsomagolójának előre indítása."""
@@ -198,23 +205,42 @@ class Engine:
                 (iso(t), note, note, note, history_id),
             )
 
+    def reopen_source(self, t: float) -> None:
+        """Ha a műsor órája ugrott: a futó elem forrását a t-nek megfelelő pozíción nyitja újra."""
+        slot = self.slot
+        item = self.item_at(t)
+        if slot.key[0] != "item" or slot.source is self.standby or item is None:
+            return
+        source, _ = self.open_source(item, t)
+        if source:
+            slot.source.close()
+            slot.source = source
+            slot.stall = slot.behind = 0
+            slot.started = slot.failed = False
+
     # ------------------------------------------------------------------ egy kocka
     def next_frame(self) -> tuple[bytes, bytes]:
         slot = self.slot
         src = slot.source
         if slot.failed or src.ended:
             return self.standby.next_frame()
+        # ha késve indult vagy elakadt, a lekésett kockákat átugorjuk, hogy utolérje a tervet
+        while slot.behind and src.skip():
+            slot.behind -= 1
         frame = src.next_frame()
         if frame:
             slot.stall = 0
+            slot.started = True
             self.last_video = frame[0]
             return frame
         if src.ended:
             return self.standby.next_frame()
         slot.stall += 1
+        slot.behind += 1
         self.stats["stall_frames"] += 1
-        if slot.stall >= STALL_LIMIT:
-            log.error("A forrás nem ad képet 5 mp óta, várakozó képre váltok: %s", slot.title)
+        limit = STALL_LIMIT if slot.started else START_LIMIT
+        if slot.stall >= limit:
+            log.error("A forrás nem ad képet %d mp óta, várakozó képre váltok: %s", limit // FPS, slot.title)
             slot.failed = True
             with self.conn:
                 self.conn.execute(
@@ -268,6 +294,7 @@ class Engine:
         t0_mono = time.monotonic()
         n = 0
         lag = 0.0
+        reopen = False  # a műsor órája ugrott → a futó forrást újra kell pozicionálni
         while self.running:
             t = t0_wall + n / FPS  # a műsor órája: ennek a kockának az ideje
 
@@ -285,6 +312,9 @@ class Engine:
             if self.slot is None or key != self.slot.key:
                 self.preroll_failed.discard(key)
                 self.switch(key, t)
+            elif reopen:
+                self.reopen_source(t)
+            reopen = False
 
             # --- kikapcsolt adás: nincs kimenet, csak figyeljük az üzemmódot
             if self.mode == "off":
@@ -306,6 +336,7 @@ class Engine:
                     self.pipeline.stop()
                     self.stats["pipeline_restarts"] += 1
                     time.sleep(1)
+                    reopen = True
                 self.pipeline = Pipeline(self.cfg["output"])
                 self.pipeline.start()
                 t0_wall, t0_mono, n = time.time(), time.monotonic(), 0
@@ -330,6 +361,7 @@ class Engine:
                 log.warning("Újraigazítás (lemaradás: %.1f s, óraeltérés: %.1f s)", lag, drift)
                 self.stats["resyncs"] += 1
                 t0_wall, t0_mono, n = time.time() + LEAD_SEC, time.monotonic() + LEAD_SEC, 0
+                reopen = True
 
         # --- leállítás
         log.info("Playout leáll (statisztika: %s)", self.stats)

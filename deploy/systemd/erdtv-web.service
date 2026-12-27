@@ -1,0 +1,15 @@
+# ERD TV webes ütemező (a portot a config.toml [web] port adja)
+[Unit]
+Description=ERD TV webes kezelőfelület
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=zsoltika0192
+WorkingDirectory=/home/zsoltika0192/projects/erd-tv-stream
+ExecStart=/home/zsoltika0192/projects/erd-tv-stream/.venv/bin/python -m erdtv.web
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
